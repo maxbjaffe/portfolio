@@ -54,6 +54,13 @@
     .page-hero h1 { font-size:clamp(2rem,5vw,3.5rem); font-weight:700; line-height:1.1; margin-bottom:1rem; }
     .page-hero p { color:var(--text2); font-size:1rem; max-width:600px; }
 
+    .tool-strip { max-width:1100px; margin:0 auto 2.5rem; padding:0 2rem; }
+    .tool-card { display:grid; gap:.35rem; padding:1.25rem 1.5rem; border:1px solid var(--border2); border-radius:12px; background:var(--bg2); color:var(--text); text-decoration:none; transition:border-color .15s, background .15s; }
+    .tool-card:hover { border-color:var(--accent); background:var(--bg3); }
+    .tool-kicker { font-family:var(--mono); font-size:.7rem; color:var(--accent); text-transform:uppercase; letter-spacing:.08em; }
+    .tool-name { font-size:1.4rem; font-weight:700; }
+    .tool-desc { color:var(--text2); max-width:720px; }
+    .tool-go { font-family:var(--mono); font-size:.8rem; color:var(--accent); margin-top:.25rem; }
     .tabs { display:flex; gap:0; border-bottom:1px solid var(--border); max-width:1100px; margin:0 auto; padding:0 2rem; }
     .tab { font-family:var(--mono); font-size:0.75rem; padding:0.75rem 1.25rem; color:var(--text3); cursor:pointer; border-bottom:2px solid transparent; margin-bottom:-1px; transition:all 0.15s; text-transform:uppercase; letter-spacing:0.06em; }
     .tab:hover { color:var(--text2); }
@@ -150,6 +157,7 @@
     <li><a href="/#projects">Projects</a></li>
     <li><a href="/#about">About</a></li>
     <li><a href="/#contact">Contact</a></li>
+    <li><a href="/sdf-studio">SDF Studio</a></li>
     <li><a href="/lab" style="color:var(--accent)">The Lab</a></li>
   </ul>
 </nav>
@@ -158,6 +166,15 @@
   <div class="hero-label">Technical portfolio</div>
   <h1>The Lab</h1>
   <p>The full agent architecture behind every app I've built — how they connect, what each agent does, and how data flows between them.</p>
+</div>
+
+<div class="tool-strip">
+  <a class="tool-card" href="/sdf-studio">
+    <span class="tool-kicker">Try it · Tool</span>
+    <span class="tool-name">SDF Studio</span>
+    <span class="tool-desc">Media plan in, DV360 Structured Data Files out. Checks the build, diffs it against what's live, and exports only the changes. Opens on a live demo and runs entirely in your browser.</span>
+    <span class="tool-go">Open the demo →</span>
+  </a>
 </div>
 
 <div class="tabs">

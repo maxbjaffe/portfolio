@@ -2,7 +2,17 @@
   "buildCommand": null,
   "outputDirectory": ".",
   "routes": [
-    { "src": "/lab", "dest": "/lab.html" },
-    { "src": "/", "dest": "/index.html" }
+    {
+      "src": "/sdf-studio/?",
+      "dest": "/sdf-studio/index.html"
+    },
+    {
+      "src": "/lab",
+      "dest": "/lab.html"
+    },
+    {
+      "src": "/",
+      "dest": "/index.html"
+    }
   ]
 }
