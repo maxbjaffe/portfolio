@@ -193,25 +193,72 @@
     .filter-btn { font-family: var(--font-mono); font-size: 0.75rem; padding: 0.5rem 1rem; background: transparent; border: 1px solid var(--border); color: var(--text-secondary); border-radius: 2rem; cursor: pointer; transition: all 0.2s; }
     .filter-btn:hover, .filter-btn.active { background: var(--accent); border-color: var(--accent); color: var(--bg-primary); }
     
+    /* Mobile menu */
+    .nav-toggle { display: none; background: none; border: 1px solid var(--border-light); border-radius: 0.4rem; color: var(--text-primary); font-family: var(--font-display); font-size: 0.85rem; padding: 0.45rem 0.8rem; cursor: pointer; }
+    /* Hiring section */
+    .hiring { padding: 5rem 0; border-top: 1px solid var(--border); }
+    .hiring-grid { display: grid; grid-template-columns: 1.1fr 1fr; gap: 3rem; align-items: start; }
+    .hiring-summary p { color: var(--text-secondary); margin-bottom: 1.25rem; }
+    .hiring-links { display: flex; gap: 1rem; flex-wrap: wrap; margin-top: 1.5rem; }
+    .timeline { list-style: none; border-left: 2px solid var(--border-light); padding-left: 1.5rem; }
+    .timeline li { position: relative; margin-bottom: 1.75rem; }
+    .timeline li::before { content: ''; position: absolute; left: calc(-1.5rem - 7px); top: 0.55rem; width: 12px; height: 12px; border-radius: 50%; background: var(--accent); }
+    .timeline .tl-org { font-family: var(--font-display); font-weight: 600; font-size: 1.1rem; }
+    .timeline .tl-role { font-family: var(--font-mono); font-size: 0.8rem; color: var(--accent); text-transform: uppercase; letter-spacing: 0.04em; }
+    .timeline p { color: var(--text-secondary); font-size: 1rem; margin-top: 0.35rem; }
+    @media (max-width: 768px) {
+      .nav-toggle { display: inline-block; }
+      nav.open .nav-links { display: flex; flex-direction: column; gap: 1.1rem; position: absolute; top: 100%; left: 0; right: 0; padding: 1.25rem 2rem 1.5rem; background: rgba(10, 10, 11, 0.97); border-bottom: 2px solid var(--accent); }
+      .hiring-grid { grid-template-columns: 1fr; gap: 2.5rem; }
+    }
     @media (max-width: 768px) { .case-study { grid-template-columns: 1fr; } .about-grid { grid-template-columns: 1fr; gap: 2rem; } .hero-stats { flex-wrap: wrap; gap: 2rem; } .nav-links { display: none; } .project-header { grid-template-columns: 1fr auto; } .gallery-grid { grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); } .wwm-grid { grid-template-columns: 1fr; gap: 2.5rem; } .hero-ctas { flex-direction: column; } .hero-ctas .btn-primary, .hero-ctas .btn-secondary { text-align: center; } .about-header-with-photo { flex-direction: column; align-items: flex-start; } .about-photo { width: 120px; height: 120px; } .wwm-photo-frame { width: 150px; height: 150px; } .project-badge { position: static; margin-top: 0.5rem; } .work-with-me .section-title { font-size: 1.75rem; } }
   </style>
 </head>
 <body>
-  <nav><div class="container"><a href="#" class="logo"><span class="logo-prompt">>_</span> Max Jaffe.ai<span class="logo-cursor"></span></a><ul class="nav-links"><li><a href="#work-with-me">Work With Me</a></li><li><a href="#projects">Projects</a></li><li><a href="#about">About</a></li><li><a href="#contact">Contact</a></li><li><a href="/sdf-studio">SDF Studio</a></li><li><a href="/lab" style="color:var(--accent)">The Lab ↗</a></li></ul></div></nav>
+  <nav><div class="container"><a href="#" class="logo"><span class="logo-prompt">>_</span> Max Jaffe.ai<span class="logo-cursor"></span></a><button class="nav-toggle" aria-expanded="false" aria-controls="nav-links" onclick="toggleNav(this)">Menu</button><ul class="nav-links" id="nav-links"><li><a href="#hiring">Hiring?</a></li><li><a href="#work-with-me">Work With Me</a></li><li><a href="#projects">Projects</a></li><li><a href="#about">About</a></li><li><a href="#contact">Contact</a></li><li><a href="/sdf-studio">SDF Studio</a></li><li><a href="/lab" style="color:var(--accent)">The Lab ↗</a></li></ul></div></nav>
 
   <section class="hero"><div class="container"><div class="hero-content">
     <div class="hero-label">Data · Analytics · AI & Automation</div>
     <h1>I find the problems your competitors <span class="highlight">haven't solved yet.</span></h1>
-    <p class="hero-description">15 years in programmatic advertising taught me to follow the data until the answer is uncomfortable. Now I build AI-powered solutions for local businesses — and the systems below prove the approach works.</p>
+    <p class="hero-description">15 years leading programmatic and ad tech teams at GroupM/WPP, The Trade Desk and Digital Matter taught me to follow the data until the answer is uncomfortable. Now I build the AI and automation that makes media teams faster, and the systems below are the proof.</p>
     <div class="hero-ctas">
-      <a href="https://jaffelytics.com" target="_blank" rel="noopener noreferrer" class="btn-primary">See What Jaffelytics Can Do For Your Business →</a>
-      <a href="#projects" class="btn-secondary">View My Projects ↓</a>
+      <a href="#hiring" class="btn-primary">Hiring? Start Here ↓</a>
+      <a href="/sdf-studio" class="btn-secondary">Try SDF Studio →</a>
+      <a href="https://jaffelytics.com" target="_blank" rel="noopener noreferrer" class="btn-secondary">Local business? Jaffelytics →</a>
     </div>
-    <div class="hero-stats"><div class="stat"><span class="stat-number">7</span><span class="stat-label">Production Systems</span></div><div class="stat"><span class="stat-number">15+</span><span class="stat-label">API Integrations</span></div><div class="stat"><span class="stat-number">Daily</span><span class="stat-label">Active Usage</span></div></div>
+    <div class="hero-stats"><div class="stat"><span class="stat-number">15 yrs</span><span class="stat-label">Programmatic &amp; Ad Tech</span></div><div class="stat"><span class="stat-number">5-6</span><span class="stat-label">Managers Led at GroupM</span></div><div class="stat"><span class="stat-number">Live</span><span class="stat-label">AI Tools You Can Try</span></div></div>
   </div></div></section>
 
+
+  <!-- Hiring -->
+  <section class="hiring" id="hiring"><div class="container">
+    <div class="section-header">
+      <div class="section-label">For Hiring Teams</div>
+      <h2 class="section-title">The 30-second version</h2>
+    </div>
+    <div class="hiring-grid">
+      <div class="hiring-summary">
+        <p>I'm a programmatic and ad tech leader who builds. I've run a programmatic practice at a holding company, managed managers, carried revenue targets, and worked on the platform side at The Trade Desk.</p>
+        <p>In 2026 I led the programmatic practice at Digital Matter and built the automation behind it, including the tool that became <a href="/sdf-studio" style="color: var(--accent);">SDF Studio</a>. I'm looking for a director-level role or above in programmatic, ad tech, or AI and automation in marketing.</p>
+        <div class="hiring-links">
+          <!-- TODO before merge: add resume.pdf to the repo root (or change this link) -->
+          <a href="/resume.pdf" target="_blank" rel="noopener" class="btn-primary">Resume (PDF) →</a>
+          <!-- TODO before merge: replace REPLACE-ME with your LinkedIn handle -->
+          <a href="https://www.linkedin.com/in/REPLACE-ME" target="_blank" rel="noopener noreferrer" class="btn-secondary">LinkedIn →</a>
+          <a href="mailto:maxbjaffe@gmail.com" class="btn-secondary">Email me</a>
+        </div>
+      </div>
+      <ol class="timeline">
+        <li><div class="tl-role">2026 · Senior Director, Programmatic</div><div class="tl-org">Digital Matter</div><p>Led the programmatic practice. Built AI and automation for campaign setup, QA and reporting so the team could focus on performance and strategy.</p></li>
+        <li><div class="tl-role">Ad tech · Platform side</div><div class="tl-org">The Trade Desk</div><p>Worked with agencies and brands on the DSP side, leading a team.</p></li>
+        <li><div class="tl-role">Agency · Holding company</div><div class="tl-org">GroupM / WPP</div><p>Ran the programmatic practice and built teams, with 5-6 people managers reporting in and sales revenue targets. Moved into a global role before joining The Trade Desk.</p></li>
+        <li><div class="tl-role">Now · Founder</div><div class="tl-org">Jaffelytics</div><p>SEO and AI search visibility for local businesses, built on my own audit platform.</p></li>
+      </ol>
+    </div>
+  </div></section>
+
   <section class="universe"><div class="container">
-    <img src="images/Maxs Project Universe visual v2.png" class="universe-visual" onclick="openLightbox(this.src, 'The Project Universe', 'How the systems connect')" alt="Overview of connected project systems">
+    <img src="images/Maxs Project Universe visual v2.webp" class="universe-visual" onclick="openLightbox(this.src, 'The Project Universe', 'How the systems connect')" alt="Overview of connected project systems">
     <p class="universe-caption">Every system talks to every other system. Shared data layers, reusable classification logic, and APIs that compose. Build once, leverage everywhere.</p>
   </div></section>
 
@@ -230,7 +277,7 @@
         </div>
         <div class="wwm-photo">
           <div class="wwm-photo-frame">
-            <img src="/images/max-jaffe.jpg" alt="Max Jaffe" onerror="this.style.display='none'; this.parentElement.textContent='Photo coming soon';">
+            <img src="/images/max-jaffe.jpg" alt="Max Jaffe" onerror="this.parentElement.style.display='none';">
           </div>
           <div class="wwm-photo-name">Max Jaffe</div>
           <div class="wwm-photo-role">Founder, Jaffelytics</div>
@@ -273,6 +320,25 @@
   <section class="projects" id="projects"><div class="container">
     <div class="section-header"><div class="section-label">Friction → Solution → Outcome</div><h2 class="section-title">What I've Built — Starting With My Own Problems</h2><p class="section-intro">Every system below started as friction in my own life. I built the solution, used it daily, and iterated based on real usage — not assumptions. That's the same approach I bring to client work. The problems just change.</p></div>
 
+    <!-- SDF Studio -->
+    <article class="project">
+      <div class="project-header" onclick="toggleProject(this)">
+        <div class="project-meta"><span class="project-category">Programmatic Automation</span><h3 class="project-title">SDF Studio</h3><p class="project-tagline">Media plan in, DV360 Structured Data Files out. Checked, diffed against live, and only the changes exported.</p></div>
+        <span class="project-badge">Try the Demo</span>
+        <div class="project-toggle"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg></div>
+      </div>
+      <div class="project-content"><div class="case-study">
+        <div class="case-block"><div class="case-label">The Friction</div><p>Turning a media plan into DV360 campaigns means hand-building insertion orders, line items and ad groups, then hoping nothing drifted from the plan. Every manual step is a chance for a wrong budget, flight date or frequency cap to go live.</p></div>
+        <div class="case-block"><div class="case-label">The Insight</div><p>The plan already holds almost everything the platform needs. If the build comes straight from the plan, and gets checked against what is live before upload, setup becomes a review instead of a rebuild.</p></div>
+        <div class="case-block"><div class="case-label">The Solution</div><ul><li><strong>Plan to SDF:</strong> upload a media plan and get DV360 SDF v11 files for display, YouTube and CTV</li><li><strong>Ingest what's live:</strong> load existing DV360 exports and pair them with the plan</li><li><strong>Pre-export checks:</strong> budgets, pacing, flights and frequency validated before anything ships</li><li><strong>Diff and export changes only:</strong> see what will change and upload just that</li><li><strong>Private by design:</strong> runs entirely in the browser; plans never leave your machine</li></ul></div>
+        <div class="case-block"><div class="case-label">The Outcome</div><p>A rebuilt, public version of an internal tool I built while leading a programmatic practice. Campaign setup goes from manual build to plan, check, export.</p></div>
+        <div class="case-block full-width" style="display: flex; align-items: center; justify-content: center;">
+          <a href="/sdf-studio" class="btn-primary" style="margin: 0;">Open the SDF Studio Demo →</a>
+        </div>
+        <div class="case-block full-width"><div class="case-label">Tech Stack</div><div class="tech-stack"><span class="tech-tag">JavaScript</span><span class="tech-tag">DV360 SDF v11</span><span class="tech-tag">Client-side Processing</span><span class="tech-tag">Vercel</span></div></div>
+      </div></div>
+    </article>
+
     <!-- Jaffelytics -->
     <article class="project">
       <div class="project-header" onclick="toggleProject(this)">
@@ -292,6 +358,22 @@
       </div></div>
     </article>
 
+    <!-- Jaffe HQ -->
+    <article class="project">
+      <div class="project-header" onclick="toggleProject(this)">
+        <div class="project-meta"><span class="project-category">Platform Consolidation</span><h3 class="project-title">Jaffe HQ &amp; Sage</h3><p class="project-tagline">One family platform with one assistant, replacing five separate apps</p></div>
+        <div class="project-toggle"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg></div>
+      </div>
+      <div class="project-content"><div class="case-study">
+        <img loading="lazy" decoding="async" src="images/Family Hub.webp" class="project-hero" onclick="openLightbox(this.src, 'Jaffe HQ', 'One platform, one assistant')" alt="Jaffe HQ illustration">
+        <div class="case-block"><div class="case-label">The Friction</div><p>I had built five useful apps: a productivity hub, a family data layer, a morning briefing, an email triage tool and a profile database. Five apps meant five places to check, and the family wasn't going to learn five tools.</p></div>
+        <div class="case-block"><div class="case-label">The Insight</div><p>The value was never the separate screens. It was the shared data underneath. One platform with one assistant you can just ask beats a suite of dashboards.</p></div>
+        <div class="case-block"><div class="case-label">The Solution</div><ul><li><strong>Sage:</strong> a voice and chat layer over everything, so you ask instead of dig</li><li><strong>School and family email:</strong> pulled into dated tasks, deadlines and study reminders automatically</li><li><strong>Kids' kiosk:</strong> each kid's day at a glance on a shared screen</li><li><strong>Generated content:</strong> nightly illustrated bedtime stories and a personal daily newspaper</li><li><strong>Synced tools:</strong> Todoist and Google Calendar stay the source of truth</li></ul></div>
+        <div class="case-block"><div class="case-label">The Outcome</div><p>Five codebases became one, with one database and one assistant. New features now plug into existing data instead of starting from scratch.</p></div>
+        <div class="case-block full-width"><div class="case-label">Tech Stack</div><div class="tech-stack"><span class="tech-tag">Next.js</span><span class="tech-tag">Supabase</span><span class="tech-tag">Claude API</span><span class="tech-tag">Gemini</span><span class="tech-tag">Gmail API</span><span class="tech-tag">Google Calendar</span><span class="tech-tag">Todoist API</span><span class="tech-tag">Vercel</span></div></div>
+      </div></div>
+    </article>
+
     <!-- GiftStash -->
     <article class="project">
       <div class="project-header" onclick="toggleProject(this)">
@@ -299,7 +381,7 @@
         <div class="project-toggle"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg></div>
       </div>
       <div class="project-content"><div class="case-study">
-        <img src="images/GiftStash.png" class="project-hero" onclick="openLightbox(this.src, 'GiftStash', 'Zero-Friction Gift Capture')" alt="GiftStash visualization">
+        <img loading="lazy" decoding="async" src="images/GiftStash.webp" class="project-hero" onclick="openLightbox(this.src, 'GiftStash', 'Zero-Friction Gift Capture')" alt="GiftStash visualization">
         <div class="case-block"><div class="case-label">The Friction</div><p>Gift ideas strike at random—overhearing "I've been wanting that book," spotting something perfect while browsing. By the time birthdays arrive, those ideas are gone. Every gift app requires opening, logging in, navigating. That friction kills capture.</p></div>
         <div class="case-block"><div class="case-label">The Insight</div><p>The fastest input device is already in your hand. Texting is instant, universal, and requires zero context switching. If capturing a gift idea took the same effort as texting a friend, you'd never lose another one.</p></div>
         <div class="case-block"><div class="case-label">The Solution</div><ul><li><strong>SMS-first capture:</strong> Text "mom would love those blue earrings from Nordstrom" → Claude parses recipient, item, and source automatically</li><li><strong>Multi-channel access:</strong> PWA for browsing lists, Chrome extension for one-click web capture</li><li><strong>A2P 10DLC compliance</strong> for carrier-grade SMS delivery</li><li><strong>AI-generated avatars</strong> make family profiles feel personal and fun</li></ul></div>
@@ -308,80 +390,14 @@
           <div class="case-label">AI-Generated Assets</div>
           <p style="color: var(--text-secondary); font-size: 0.9rem; margin-bottom: 0.75rem;">Custom avatars and illustrations created with Gemini for user profiles and marketing.</p>
           <div class="project-images">
-            <img src="images/avatars/Young mom with messy bun, coffee-fueled determination, real smile.png" class="project-thumb" onclick="openLightbox(this.src, 'Young Mom Avatar', 'GiftStash · Gemini')" alt="Avatar">
-            <img src="images/avatars/Dad with shaved head, full sleeve tattoo peeking out, warm smile.png" class="project-thumb" onclick="openLightbox(this.src, 'Dad Avatar', 'GiftStash · Gemini')" alt="Avatar">
-            <img src="images/avatars/Little girl with poofy ponytails, sparkly barrettes, pure joy.png" class="project-thumb" onclick="openLightbox(this.src, 'Little Girl Avatar', 'GiftStash · Gemini')" alt="Avatar">
-            <img src="images/avatars/Grandpa with thick white mustache, flannel shirt vibes, twinkle in eye.png" class="project-thumb" onclick="openLightbox(this.src, 'Grandpa Avatar', 'GiftStash · Gemini')" alt="Avatar">
-            <img src="images/giftstash/GS_Sharing_Familyoncouch.png" class="project-thumb" onclick="openLightbox(this.src, 'Family Sharing Feature', 'GiftStash · Gemini')" alt="Illustration">
+            <img loading="lazy" decoding="async" src="images/avatars/Young mom with messy bun, coffee-fueled determination, real smile.webp" class="project-thumb" onclick="openLightbox(this.src, 'Young Mom Avatar', 'GiftStash · Gemini')" alt="Avatar">
+            <img loading="lazy" decoding="async" src="images/avatars/Dad with shaved head, full sleeve tattoo peeking out, warm smile.webp" class="project-thumb" onclick="openLightbox(this.src, 'Dad Avatar', 'GiftStash · Gemini')" alt="Avatar">
+            <img loading="lazy" decoding="async" src="images/avatars/Little girl with poofy ponytails, sparkly barrettes, pure joy.webp" class="project-thumb" onclick="openLightbox(this.src, 'Little Girl Avatar', 'GiftStash · Gemini')" alt="Avatar">
+            <img loading="lazy" decoding="async" src="images/avatars/Grandpa with thick white mustache, flannel shirt vibes, twinkle in eye.webp" class="project-thumb" onclick="openLightbox(this.src, 'Grandpa Avatar', 'GiftStash · Gemini')" alt="Avatar">
+            <img loading="lazy" decoding="async" src="images/giftstash/GS_Sharing_Familyoncouch.webp" class="project-thumb" onclick="openLightbox(this.src, 'Family Sharing Feature', 'GiftStash · Gemini')" alt="Illustration">
           </div>
         </div>
         <div class="case-block full-width"><div class="case-label">Tech Stack</div><div class="tech-stack"><span class="tech-tag">Twilio SMS</span><span class="tech-tag">Claude API</span><span class="tech-tag">Supabase</span><span class="tech-tag">Next.js</span><span class="tech-tag">PWA</span><span class="tech-tag">Chrome Extension</span><span class="tech-tag">Gemini</span></div></div>
-      </div></div>
-    </article>
-
-    <!-- Focus Hub -->
-    <article class="project">
-      <div class="project-header" onclick="toggleProject(this)">
-        <div class="project-meta"><span class="project-category">Platform Integration</span><h3 class="project-title">Focus Hub</h3><p class="project-tagline">Productivity sidekick that connects your tools and holds you accountable</p></div>
-        <div class="project-toggle"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg></div>
-      </div>
-      <div class="project-content"><div class="case-study">
-        <img src="images/Focus Hub V2.png" class="project-hero" onclick="openLightbox(this.src, 'Focus Hub', 'Productivity Sidekick')" alt="Focus Hub visualization">
-        <div class="case-block"><div class="case-label">The Friction</div><p>Mornings start by checking three apps: Calendar for time reality, Todoist for tasks, Gmail for fires. By the time you've context-switched through all of them, momentum is gone. And projects without due dates quietly slip because nothing screams at you about them.</p></div>
-        <div class="case-block"><div class="case-label">The Insight</div><p>Productivity tools fail when they're passive dashboards you glance at occasionally. What works is a partner you're in constant dialogue with—one that knows your calendar, your tasks, your priorities, and isn't afraid to call out when you're drifting.</p></div>
-        <div class="case-block"><div class="case-label">The Solution</div><ul><li><strong>Chat-first interface:</strong> Always-on sidekick, not another dashboard to check</li><li><strong>Big 3 commitments:</strong> Each morning, declare what WILL get done (not what could)</li><li><strong>Focus sessions:</strong> Tracked deep work with energy logging and interruption counts</li><li><strong>Smart email triage:</strong> Gmail integration with VIP detection, school sender recognition, AI urgency scoring</li><li><strong>Platform integration:</strong> Connects Todoist + Calendar + Gmail + shared Supabase with Family HQ</li><li><strong>Proactive accountability:</strong> "That's twice you've pushed the PRD. Want to break it into smaller pieces?"</li></ul></div>
-        <div class="case-block"><div class="case-label">The Outcome</div><p>Daily use for morning standups and focus tracking. Surfaced three slipping projects in the first week. The cross-platform integration means one conversation has full context of calendar, tasks, email, and weekly priorities.</p></div>
-        <div class="case-block full-width"><div class="case-label">Tech Stack</div><div class="tech-stack"><span class="tech-tag">Next.js</span><span class="tech-tag">Claude API</span><span class="tech-tag">Supabase</span><span class="tech-tag">Gmail API</span><span class="tech-tag">Todoist API</span><span class="tech-tag">NextAuth</span><span class="tech-tag">Vercel</span></div></div>
-        <div class="case-block full-width"><div class="case-label">Platform Synergy</div><p style="color: var(--text-secondary); font-size: 0.95rem;">Focus Hub shares infrastructure with Family HQ—same Supabase database, same calendar sync, same weekly priorities table. This means focus sessions can link to family calendar events, and priority progress is visible across both systems. <strong>One backend, multiple specialized interfaces.</strong></p></div>
-      </div></div>
-    </article>
-
-    <!-- Family HQ -->
-    <article class="project">
-      <div class="project-header" onclick="toggleProject(this)">
-        <div class="project-meta"><span class="project-category">Foundation System</span><h3 class="project-title">Family HQ</h3><p class="project-tagline">The data layer that powers everything else</p></div>
-        <div class="project-toggle"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg></div>
-      </div>
-      <div class="project-content"><div class="case-study">
-        <img src="images/Family Hub.png" class="project-hero" onclick="openLightbox(this.src, 'Family HQ', 'Foundation Data Layer')" alt="Family HQ visualization">
-        <div class="case-block"><div class="case-label">The Friction</div><p>Running a household with three kids means hundreds of recurring decisions, contacts, and schedules—scattered across texts, emails, different apps, and people's heads. Every "where's that info?" moment adds friction. Every missed detail adds stress.</p></div>
-        <div class="case-block"><div class="case-label">The Insight</div><p>Household operations need infrastructure, not just apps. A central data layer that other systems can read from and write to. Build the foundation first, then build specialized interfaces on top.</p></div>
-        <div class="case-block"><div class="case-label">The Solution</div><ul><li><strong>Supabase + Notion hybrid:</strong> Structured data in Supabase, documents and SOPs in Notion</li><li><strong>Relational model:</strong> Kids → activities → schedules → contacts all linked</li><li><strong>Calendar aggregation:</strong> Multiple school calendars synced to one cached source</li><li><strong>Weekly priorities:</strong> Shared table that Focus Hub reads for accountability</li><li><strong>API-first design:</strong> Every piece of data accessible to other systems</li></ul></div>
-        <div class="case-block"><div class="case-label">The Outcome</div><p>Single source of truth for family logistics. New babysitters find emergency contacts in seconds. But more importantly: this became the foundation that Focus Hub, Morning Rundown, and Email Priority all build on. <strong>One data layer, multiple specialized interfaces.</strong></p></div>
-        <div class="case-block full-width"><div class="case-label">Tech Stack</div><div class="tech-stack"><span class="tech-tag">Supabase</span><span class="tech-tag">Notion</span><span class="tech-tag">Next.js</span><span class="tech-tag">Notion API</span><span class="tech-tag">iCal Sync</span><span class="tech-tag">Vercel</span></div></div>
-        <div class="case-block full-width"><div class="case-label">Platform Synergy</div><p style="color: var(--text-secondary); font-size: 0.95rem;">Family HQ's Supabase instance is shared with Focus Hub. Calendar events cached here feed into Morning Rundown. Weekly priorities defined here drive Focus Hub's accountability features. <strong>This is the infrastructure layer.</strong></p></div>
-      </div></div>
-    </article>
-
-    <!-- Morning Rundown -->
-    <article class="project">
-      <div class="project-header" onclick="toggleProject(this)">
-        <div class="project-meta"><span class="project-category">Multi-System Synthesis</span><h3 class="project-title">Morning Rundown</h3><p class="project-tagline">Three apps, one briefing, 15 seconds to clarity</p></div>
-        <div class="project-toggle"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg></div>
-      </div>
-      <div class="project-content"><div class="case-study">
-        <img src="images/Morning Rundown V2.png" class="project-hero" onclick="openLightbox(this.src, 'Morning Rundown', 'Multi-System Synthesis')" alt="Morning Rundown visualization">
-        <div class="case-block"><div class="case-label">The Friction</div><p>Morning starts with three app checks: Calendar (what's my time reality?), Todoist (what's due?), Notion (what projects need attention?). By the time you've context-switched through all of them, you've lost 10 minutes and your momentum. Worse: projects without due dates quietly slip because nothing screams about them.</p></div>
-        <div class="case-block"><div class="case-label">The Insight</div><p>The question isn't "what's in each app?" It's "what should today look like?" That requires synthesizing information across systems, not just displaying it. And it should be accessible from anywhere—voice-first, device-agnostic.</p></div>
-        <div class="case-block"><div class="case-label">The Solution</div><ul><li><strong>Single API endpoint:</strong> Pulls from Calendar, Todoist, and Notion simultaneously</li><li><strong>Claude synthesis:</strong> Custom system prompt that prioritizes, flags stale projects, and recommends focus</li><li><strong>Siri integration:</strong> "Hey Siri, morning rundown" from any Apple device</li><li><strong>"Last Worked" tracking:</strong> Notion field flags projects untouched for 7+ days</li><li><strong>Mode recommendation:</strong> Task day, builder day, or mix—based on calendar shape</li></ul></div>
-        <div class="case-block"><div class="case-label">The Outcome</div><p>15 seconds from "Hey Siri" to knowing exactly what today should look like. Surfaced three slipping projects in week one. The synthesis is the value—no single app could provide this view.</p></div>
-        <div class="case-block full-width"><div class="case-label">Tech Stack</div><div class="tech-stack"><span class="tech-tag">Claude API</span><span class="tech-tag">Todoist API</span><span class="tech-tag">Notion API</span><span class="tech-tag">Apple Shortcuts</span><span class="tech-tag">Python</span><span class="tech-tag">Vercel</span></div></div>
-      </div></div>
-    </article>
-
-    <!-- Email Priority Inbox -->
-    <article class="project">
-      <div class="project-header" onclick="toggleProject(this)">
-        <div class="project-meta"><span class="project-category">AI Classification</span><h3 class="project-title">Email Priority Inbox</h3><p class="project-tagline">AI triage that knows who matters and what's actually urgent</p></div>
-        <div class="project-toggle"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg></div>
-      </div>
-      <div class="project-content"><div class="case-study">
-        <img src="images/Inbox Priority.png" class="project-hero" onclick="openLightbox(this.src, 'Email Priority Inbox', 'AI Classification')" alt="Email Priority visualization">
-        <div class="case-block"><div class="case-label">The Friction</div><p>Email volume makes everything feel equally urgent. Important messages from schools, time-sensitive requests, and actual human correspondence get buried under newsletters, notifications, and automated noise. Filters help, but they're brittle and require constant maintenance.</p></div>
-        <div class="case-block"><div class="case-label">The Insight</div><p>Priority isn't about rules—it's about context. A message from a teacher matters more than a message from a vendor. An email mentioning "tomorrow" needs attention today. AI can understand these nuances in ways rule-based systems can't.</p></div>
-        <div class="case-block"><div class="case-label">The Solution</div><ul><li><strong>Context-aware classification:</strong> VIPs from Notion contacts, school domain detection, personal vs. automated</li><li><strong>AI urgency scoring:</strong> Claude analyzes content for time sensitivity and action items</li><li><strong>School sender recognition:</strong> District, principal, teacher, PTA—each handled appropriately</li><li><strong>Digest generation:</strong> Low-priority items batched into a single daily summary</li></ul></div>
-        <div class="case-block"><div class="case-label">The Outcome</div><p>Critical school communications now surface immediately. Marketing and low-priority items auto-sorted. Email processing time cut significantly. The classification logic is now shared with Focus Hub's email tools.</p></div>
-        <div class="case-block full-width"><div class="case-label">Tech Stack</div><div class="tech-stack"><span class="tech-tag">Claude API</span><span class="tech-tag">Gmail API</span><span class="tech-tag">Python</span><span class="tech-tag">Supabase</span><span class="tech-tag">Vercel</span></div></div>
       </div></div>
     </article>
 
@@ -392,7 +408,7 @@
         <div class="project-toggle"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg></div>
       </div>
       <div class="project-content"><div class="case-study">
-        <img src="images/Study Buddy.png" class="project-hero" onclick="openLightbox(this.src, 'Study Buddy', 'AI-Adaptive Learning')" alt="Study Buddy visualization">
+        <img loading="lazy" decoding="async" src="images/Study Buddy.webp" class="project-hero" onclick="openLightbox(this.src, 'Study Buddy', 'AI-Adaptive Learning')" alt="Study Buddy visualization">
         <div class="case-block"><div class="case-label">The Friction</div><p>Traditional flashcard apps are static, boring, and one-size-fits-all. Kids lose interest quickly. Parents spend time creating cards that don't adapt to what the child actually knows. And when a kid gets stuck, the app can't explain—just repeat.</p></div>
         <div class="case-block"><div class="case-label">The Insight</div><p>Learning is personal. The same concept needs different explanations for different kids. And engagement matters as much as content—a bored kid isn't learning. AI can adapt both the difficulty and the encouragement in real-time.</p></div>
         <div class="case-block"><div class="case-label">The Solution</div><ul><li><strong>AI-generated content:</strong> Create flashcards from any topic, age-appropriate automatically</li><li><strong>Adaptive difficulty:</strong> Performance tracking adjusts what comes next</li><li><strong>Encouraging feedback:</strong> Claude provides kid-friendly explanations when wrong</li><li><strong>Voice input:</strong> Younger kids can speak answers instead of typing</li><li><strong>Character mascot:</strong> CottleCub (25+ expressions) keeps it fun and engaging</li></ul></div>
@@ -401,12 +417,12 @@
           <div class="case-label">AI-Generated Mascot: CottleCub</div>
           <p style="color: var(--text-secondary); font-size: 0.9rem; margin-bottom: 0.75rem;">Created a friendly bear mascot with 25+ expressions for different subjects, moods, and break activities.</p>
           <div class="project-images">
-            <img src="images/studybuddy/CottleCub_Welcome.png" class="project-thumb" onclick="openLightbox(this.src, 'CottleCub Welcome', 'Study Buddy · Gemini')" alt="CottleCub">
-            <img src="images/studybuddy/CottleCub_Thinking.png" class="project-thumb" onclick="openLightbox(this.src, 'CottleCub Thinking', 'Study Buddy · Gemini')" alt="CottleCub">
-            <img src="images/studybuddy/CottleCub_Math.png" class="project-thumb" onclick="openLightbox(this.src, 'CottleCub Math', 'Study Buddy · Gemini')" alt="CottleCub">
-            <img src="images/studybuddy/CottleCub_Science.png" class="project-thumb" onclick="openLightbox(this.src, 'CottleCub Science', 'Study Buddy · Gemini')" alt="CottleCub">
-            <img src="images/studybuddy/CottleCub_Dance_Break.png" class="project-thumb" onclick="openLightbox(this.src, 'CottleCub Dance Break', 'Study Buddy · Gemini')" alt="CottleCub">
-            <img src="images/studybuddy/CottleCub_You_Did_It.png" class="project-thumb" onclick="openLightbox(this.src, 'CottleCub Celebration', 'Study Buddy · Gemini')" alt="CottleCub">
+            <img loading="lazy" decoding="async" src="images/studybuddy/CottleCub_Welcome.webp" class="project-thumb" onclick="openLightbox(this.src, 'CottleCub Welcome', 'Study Buddy · Gemini')" alt="CottleCub">
+            <img loading="lazy" decoding="async" src="images/studybuddy/CottleCub_Thinking.webp" class="project-thumb" onclick="openLightbox(this.src, 'CottleCub Thinking', 'Study Buddy · Gemini')" alt="CottleCub">
+            <img loading="lazy" decoding="async" src="images/studybuddy/CottleCub_Math.webp" class="project-thumb" onclick="openLightbox(this.src, 'CottleCub Math', 'Study Buddy · Gemini')" alt="CottleCub">
+            <img loading="lazy" decoding="async" src="images/studybuddy/CottleCub_Science.webp" class="project-thumb" onclick="openLightbox(this.src, 'CottleCub Science', 'Study Buddy · Gemini')" alt="CottleCub">
+            <img loading="lazy" decoding="async" src="images/studybuddy/CottleCub_Dance_Break.webp" class="project-thumb" onclick="openLightbox(this.src, 'CottleCub Dance Break', 'Study Buddy · Gemini')" alt="CottleCub">
+            <img loading="lazy" decoding="async" src="images/studybuddy/CottleCub_You_Did_It.webp" class="project-thumb" onclick="openLightbox(this.src, 'CottleCub Celebration', 'Study Buddy · Gemini')" alt="CottleCub">
           </div>
         </div>
         <div class="case-block full-width"><div class="case-label">Tech Stack</div><div class="tech-stack"><span class="tech-tag">Claude API</span><span class="tech-tag">Next.js</span><span class="tech-tag">Supabase</span><span class="tech-tag">Web Speech API</span><span class="tech-tag">Gemini</span><span class="tech-tag">Vercel</span></div></div>
@@ -420,11 +436,11 @@
         <div class="project-toggle"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg></div>
       </div>
       <div class="project-content"><div class="case-study">
-        <img src="images/School District Dash.png" class="project-hero" onclick="openLightbox(this.src, 'School District Dashboard', 'Data Aggregation')" alt="School Dashboard visualization">
+        <img loading="lazy" decoding="async" src="images/School District Dash.webp" class="project-hero" onclick="openLightbox(this.src, 'School District Dashboard', 'Data Aggregation')" alt="School Dashboard visualization">
         <div class="case-block"><div class="case-label">The Friction</div><p>Three kids across multiple schools means information comes from a dozen sources: school emails, parent apps, websites, paper handouts, text chains. Critical dates get missed because there's no single place to see what's coming.</p></div>
         <div class="case-block"><div class="case-label">The Insight</div><p>Schools won't consolidate their communication—that's not happening. But we can aggregate on our end. Pull from every source, normalize the data, and present it in a way that answers the only question that matters: "What do I need to know about today?"</p></div>
         <div class="case-block"><div class="case-label">The Solution</div><ul><li><strong>Email parsing:</strong> Extract events and deadlines from school newsletters</li><li><strong>Calendar aggregation:</strong> Multiple school platforms synced to one source</li><li><strong>Child-specific views:</strong> Filter by kid for quick daily reference</li><li><strong>DAKboard integration:</strong> Ambient display in kitchen shows today's schedule</li></ul></div>
-        <div class="case-block"><div class="case-label">The Outcome</div><p>Single source of truth for school logistics. "I didn't know about that" moments dramatically reduced. The calendar sync feeds into Family HQ, which feeds into Morning Rundown. <strong>Data flows downstream.</strong></p></div>
+        <div class="case-block"><div class="case-label">The Outcome</div><p>Single source of truth for school logistics. "I didn't know about that" moments dramatically reduced. The calendar sync now feeds Jaffe HQ, so every other tool sees the same school calendar. <strong>Data flows downstream.</strong></p></div>
         <div class="case-block full-width"><div class="case-label">Tech Stack</div><div class="tech-stack"><span class="tech-tag">Python</span><span class="tech-tag">Gmail API</span><span class="tech-tag">iCal</span><span class="tech-tag">Supabase</span><span class="tech-tag">DAKboard</span></div></div>
       </div></div>
     </article>
@@ -448,81 +464,81 @@
 
     <!-- Avatar Showcase -->
     <div class="avatar-showcase" data-category="avatars">
-      <div class="avatar-item" onclick="openLightbox('images/avatars/Young mom with messy bun, coffee-fueled determination, real smile.png', 'Young Mom', 'GiftStash Avatars · Gemini')"><img src="images/avatars/Young mom with messy bun, coffee-fueled determination, real smile.png" alt="Avatar"></div>
-      <div class="avatar-item" onclick="openLightbox('images/avatars/Dad with shaved head, full sleeve tattoo peeking out, warm smile.png', 'Tattooed Dad', 'GiftStash Avatars · Gemini')"><img src="images/avatars/Dad with shaved head, full sleeve tattoo peeking out, warm smile.png" alt="Avatar"></div>
-      <div class="avatar-item" onclick="openLightbox('images/avatars/Little girl with poofy ponytails, sparkly barrettes, pure joy.png', 'Little Girl', 'GiftStash Avatars · Gemini')"><img src="images/avatars/Little girl with poofy ponytails, sparkly barrettes, pure joy.png" alt="Avatar"></div>
-      <div class="avatar-item" onclick="openLightbox('images/avatars/Little boy with superhero obsession showing, cape implied, heroic pose.png', 'Superhero Boy', 'GiftStash Avatars · Gemini')"><img src="images/avatars/Little boy with superhero obsession showing, cape implied, heroic pose.png" alt="Avatar"></div>
-      <div class="avatar-item" onclick="openLightbox('images/avatars/Teenage girl with braces, excitement bursting through.png', 'Teen Girl', 'GiftStash Avatars · Gemini')"><img src="images/avatars/Teenage girl with braces, excitement bursting through.png" alt="Avatar"></div>
-      <div class="avatar-item" onclick="openLightbox('images/avatars/Skater kid with backwards cap, scraped knee energy, stoked expression.png', 'Skater Kid', 'GiftStash Avatars · Gemini')"><img src="images/avatars/Skater kid with backwards cap, scraped knee energy, stoked expression.png" alt="Avatar"></div>
-      <div class="avatar-item" onclick="openLightbox('images/avatars/Professional woman with locs pulled up, elegant confidence.png', 'Professional Woman', 'GiftStash Avatars · Gemini')"><img src="images/avatars/Professional woman with locs pulled up, elegant confidence.png" alt="Avatar"></div>
-      <div class="avatar-item" onclick="openLightbox('images/avatars/Hipster guy with round tortoise glasses, neat beard, beanie.png', 'Hipster Guy', 'GiftStash Avatars · Gemini')"><img src="images/avatars/Hipster guy with round tortoise glasses, neat beard, beanie.png" alt="Avatar"></div>
-      <div class="avatar-item" onclick="openLightbox('images/avatars/Grandpa with thick white mustache, flannel shirt vibes, twinkle in eye.png', 'Grandpa', 'GiftStash Avatars · Gemini')"><img src="images/avatars/Grandpa with thick white mustache, flannel shirt vibes, twinkle in eye.png" alt="Avatar"></div>
-      <div class="avatar-item" onclick="openLightbox('images/avatars/Auntie with big personality, bold jewelry, knowing look.png', 'Auntie', 'GiftStash Avatars · Gemini')"><img src="images/avatars/Auntie with big personality, bold jewelry, knowing look.png" alt="Avatar"></div>
-      <div class="avatar-item" onclick="openLightbox('images/avatars/Tech bro with airpods implied, hoodie, optimistic smirk.png', 'Tech Bro', 'GiftStash Avatars · Gemini')"><img src="images/avatars/Tech bro with airpods implied, hoodie, optimistic smirk.png" alt="Avatar"></div>
-      <div class="avatar-item" onclick="openLightbox('images/avatars/Young woman with box braids, nose stud, infectious energy.png', 'Young Woman', 'GiftStash Avatars · Gemini')"><img src="images/avatars/Young woman with box braids, nose stud, infectious energy.png" alt="Avatar"></div>
+      <div class="avatar-item" onclick="openLightbox('images/avatars/Young mom with messy bun, coffee-fueled determination, real smile.webp', 'Young Mom', 'GiftStash Avatars · Gemini')"><img loading="lazy" decoding="async" src="images/avatars/Young mom with messy bun, coffee-fueled determination, real smile.webp" alt="Avatar"></div>
+      <div class="avatar-item" onclick="openLightbox('images/avatars/Dad with shaved head, full sleeve tattoo peeking out, warm smile.webp', 'Tattooed Dad', 'GiftStash Avatars · Gemini')"><img loading="lazy" decoding="async" src="images/avatars/Dad with shaved head, full sleeve tattoo peeking out, warm smile.webp" alt="Avatar"></div>
+      <div class="avatar-item" onclick="openLightbox('images/avatars/Little girl with poofy ponytails, sparkly barrettes, pure joy.webp', 'Little Girl', 'GiftStash Avatars · Gemini')"><img loading="lazy" decoding="async" src="images/avatars/Little girl with poofy ponytails, sparkly barrettes, pure joy.webp" alt="Avatar"></div>
+      <div class="avatar-item" onclick="openLightbox('images/avatars/Little boy with superhero obsession showing, cape implied, heroic pose.webp', 'Superhero Boy', 'GiftStash Avatars · Gemini')"><img loading="lazy" decoding="async" src="images/avatars/Little boy with superhero obsession showing, cape implied, heroic pose.webp" alt="Avatar"></div>
+      <div class="avatar-item" onclick="openLightbox('images/avatars/Teenage girl with braces, excitement bursting through.webp', 'Teen Girl', 'GiftStash Avatars · Gemini')"><img loading="lazy" decoding="async" src="images/avatars/Teenage girl with braces, excitement bursting through.webp" alt="Avatar"></div>
+      <div class="avatar-item" onclick="openLightbox('images/avatars/Skater kid with backwards cap, scraped knee energy, stoked expression.webp', 'Skater Kid', 'GiftStash Avatars · Gemini')"><img loading="lazy" decoding="async" src="images/avatars/Skater kid with backwards cap, scraped knee energy, stoked expression.webp" alt="Avatar"></div>
+      <div class="avatar-item" onclick="openLightbox('images/avatars/Professional woman with locs pulled up, elegant confidence.webp', 'Professional Woman', 'GiftStash Avatars · Gemini')"><img loading="lazy" decoding="async" src="images/avatars/Professional woman with locs pulled up, elegant confidence.webp" alt="Avatar"></div>
+      <div class="avatar-item" onclick="openLightbox('images/avatars/Hipster guy with round tortoise glasses, neat beard, beanie.webp', 'Hipster Guy', 'GiftStash Avatars · Gemini')"><img loading="lazy" decoding="async" src="images/avatars/Hipster guy with round tortoise glasses, neat beard, beanie.webp" alt="Avatar"></div>
+      <div class="avatar-item" onclick="openLightbox('images/avatars/Grandpa with thick white mustache, flannel shirt vibes, twinkle in eye.webp', 'Grandpa', 'GiftStash Avatars · Gemini')"><img loading="lazy" decoding="async" src="images/avatars/Grandpa with thick white mustache, flannel shirt vibes, twinkle in eye.webp" alt="Avatar"></div>
+      <div class="avatar-item" onclick="openLightbox('images/avatars/Auntie with big personality, bold jewelry, knowing look.webp', 'Auntie', 'GiftStash Avatars · Gemini')"><img loading="lazy" decoding="async" src="images/avatars/Auntie with big personality, bold jewelry, knowing look.webp" alt="Avatar"></div>
+      <div class="avatar-item" onclick="openLightbox('images/avatars/Tech bro with airpods implied, hoodie, optimistic smirk.webp', 'Tech Bro', 'GiftStash Avatars · Gemini')"><img loading="lazy" decoding="async" src="images/avatars/Tech bro with airpods implied, hoodie, optimistic smirk.webp" alt="Avatar"></div>
+      <div class="avatar-item" onclick="openLightbox('images/avatars/Young woman with box braids, nose stud, infectious energy.webp', 'Young Woman', 'GiftStash Avatars · Gemini')"><img loading="lazy" decoding="async" src="images/avatars/Young woman with box braids, nose stud, infectious energy.webp" alt="Avatar"></div>
     </div>
 
     <!-- Main Gallery Grid -->
     <div class="gallery-grid">
       <!-- Study Buddy -->
-      <div class="gallery-item" data-category="studybuddy" onclick="openLightbox('images/studybuddy/CottleCub_Welcome.png', 'CottleCub Welcome', 'Study Buddy · Gemini')">
-        <img src="images/studybuddy/CottleCub_Welcome.png" alt="CottleCub Welcome">
+      <div class="gallery-item" data-category="studybuddy" onclick="openLightbox('images/studybuddy/CottleCub_Welcome.webp', 'CottleCub Welcome', 'Study Buddy · Gemini')">
+        <img loading="lazy" decoding="async" src="images/studybuddy/CottleCub_Welcome.webp" alt="CottleCub Welcome">
         <div class="gallery-item-overlay"><div class="gallery-item-title">CottleCub Welcome</div><div class="gallery-item-meta">Study Buddy · Gemini</div></div>
       </div>
-      <div class="gallery-item" data-category="studybuddy" onclick="openLightbox('images/studybuddy/CottleCub_Thinking.png', 'CottleCub Thinking', 'Study Buddy · Gemini')">
-        <img src="images/studybuddy/CottleCub_Thinking.png" alt="CottleCub Thinking">
+      <div class="gallery-item" data-category="studybuddy" onclick="openLightbox('images/studybuddy/CottleCub_Thinking.webp', 'CottleCub Thinking', 'Study Buddy · Gemini')">
+        <img loading="lazy" decoding="async" src="images/studybuddy/CottleCub_Thinking.webp" alt="CottleCub Thinking">
         <div class="gallery-item-overlay"><div class="gallery-item-title">CottleCub Thinking</div><div class="gallery-item-meta">Study Buddy · Gemini</div></div>
       </div>
-      <div class="gallery-item" data-category="studybuddy" onclick="openLightbox('images/studybuddy/CottleCub_Math.png', 'CottleCub Math', 'Study Buddy · Gemini')">
-        <img src="images/studybuddy/CottleCub_Math.png" alt="CottleCub Math">
+      <div class="gallery-item" data-category="studybuddy" onclick="openLightbox('images/studybuddy/CottleCub_Math.webp', 'CottleCub Math', 'Study Buddy · Gemini')">
+        <img loading="lazy" decoding="async" src="images/studybuddy/CottleCub_Math.webp" alt="CottleCub Math">
         <div class="gallery-item-overlay"><div class="gallery-item-title">CottleCub Math</div><div class="gallery-item-meta">Study Buddy · Gemini</div></div>
       </div>
-      <div class="gallery-item" data-category="studybuddy" onclick="openLightbox('images/studybuddy/CottleCub_Science.png', 'CottleCub Science', 'Study Buddy · Gemini')">
-        <img src="images/studybuddy/CottleCub_Science.png" alt="CottleCub Science">
+      <div class="gallery-item" data-category="studybuddy" onclick="openLightbox('images/studybuddy/CottleCub_Science.webp', 'CottleCub Science', 'Study Buddy · Gemini')">
+        <img loading="lazy" decoding="async" src="images/studybuddy/CottleCub_Science.webp" alt="CottleCub Science">
         <div class="gallery-item-overlay"><div class="gallery-item-title">CottleCub Science</div><div class="gallery-item-meta">Study Buddy · Gemini</div></div>
       </div>
-      <div class="gallery-item" data-category="studybuddy" onclick="openLightbox('images/studybuddy/CottleCub_Reading.png', 'CottleCub Reading', 'Study Buddy · Gemini')">
-        <img src="images/studybuddy/CottleCub_Reading.png" alt="CottleCub Reading">
+      <div class="gallery-item" data-category="studybuddy" onclick="openLightbox('images/studybuddy/CottleCub_Reading.webp', 'CottleCub Reading', 'Study Buddy · Gemini')">
+        <img loading="lazy" decoding="async" src="images/studybuddy/CottleCub_Reading.webp" alt="CottleCub Reading">
         <div class="gallery-item-overlay"><div class="gallery-item-title">CottleCub Reading</div><div class="gallery-item-meta">Study Buddy · Gemini</div></div>
       </div>
-      <div class="gallery-item" data-category="studybuddy" onclick="openLightbox('images/studybuddy/CottleCub_Dance_Break.png', 'CottleCub Dance Break', 'Study Buddy · Gemini')">
-        <img src="images/studybuddy/CottleCub_Dance_Break.png" alt="CottleCub Dance Break">
+      <div class="gallery-item" data-category="studybuddy" onclick="openLightbox('images/studybuddy/CottleCub_Dance_Break.webp', 'CottleCub Dance Break', 'Study Buddy · Gemini')">
+        <img loading="lazy" decoding="async" src="images/studybuddy/CottleCub_Dance_Break.webp" alt="CottleCub Dance Break">
         <div class="gallery-item-overlay"><div class="gallery-item-title">CottleCub Dance Break</div><div class="gallery-item-meta">Study Buddy · Gemini</div></div>
       </div>
-      <div class="gallery-item" data-category="studybuddy" onclick="openLightbox('images/studybuddy/CottleCub_Great_Streak.png', 'CottleCub Great Streak', 'Study Buddy · Gemini')">
-        <img src="images/studybuddy/CottleCub_Great_Streak.png" alt="CottleCub Great Streak">
+      <div class="gallery-item" data-category="studybuddy" onclick="openLightbox('images/studybuddy/CottleCub_Great_Streak.webp', 'CottleCub Great Streak', 'Study Buddy · Gemini')">
+        <img loading="lazy" decoding="async" src="images/studybuddy/CottleCub_Great_Streak.webp" alt="CottleCub Great Streak">
         <div class="gallery-item-overlay"><div class="gallery-item-title">CottleCub Great Streak</div><div class="gallery-item-meta">Study Buddy · Gemini</div></div>
       </div>
-      <div class="gallery-item" data-category="studybuddy" onclick="openLightbox('images/studybuddy/CottleCub_You_Did_It.png', 'CottleCub Celebration', 'Study Buddy · Gemini')">
-        <img src="images/studybuddy/CottleCub_You_Did_It.png" alt="CottleCub Celebration">
+      <div class="gallery-item" data-category="studybuddy" onclick="openLightbox('images/studybuddy/CottleCub_You_Did_It.webp', 'CottleCub Celebration', 'Study Buddy · Gemini')">
+        <img loading="lazy" decoding="async" src="images/studybuddy/CottleCub_You_Did_It.webp" alt="CottleCub Celebration">
         <div class="gallery-item-overlay"><div class="gallery-item-title">CottleCub Celebration</div><div class="gallery-item-meta">Study Buddy · Gemini</div></div>
       </div>
       
       <!-- GiftStash -->
-      <div class="gallery-item" data-category="giftstash" onclick="openLightbox('images/giftstash/GiftStashLogoMain.png', 'GiftStash Logo', 'GiftStash · Gemini')">
-        <img src="images/giftstash/GiftStashLogoMain.png" alt="GiftStash Logo">
+      <div class="gallery-item" data-category="giftstash" onclick="openLightbox('images/giftstash/GiftStashLogoMain.webp', 'GiftStash Logo', 'GiftStash · Gemini')">
+        <img loading="lazy" decoding="async" src="images/giftstash/GiftStashLogoMain.webp" alt="GiftStash Logo">
         <div class="gallery-item-overlay"><div class="gallery-item-title">GiftStash Logo</div><div class="gallery-item-meta">GiftStash · Gemini</div></div>
       </div>
-      <div class="gallery-item" data-category="giftstash" onclick="openLightbox('images/giftstash/GS_Sharing_Familyoncouch.png', 'Family Sharing', 'GiftStash · Gemini')">
-        <img src="images/giftstash/GS_Sharing_Familyoncouch.png" alt="Family on couch">
+      <div class="gallery-item" data-category="giftstash" onclick="openLightbox('images/giftstash/GS_Sharing_Familyoncouch.webp', 'Family Sharing', 'GiftStash · Gemini')">
+        <img loading="lazy" decoding="async" src="images/giftstash/GS_Sharing_Familyoncouch.webp" alt="Family on couch">
         <div class="gallery-item-overlay"><div class="gallery-item-title">Family Sharing</div><div class="gallery-item-meta">GiftStash · Gemini</div></div>
       </div>
-      <div class="gallery-item" data-category="giftstash" onclick="openLightbox('images/giftstash/ditl-chaos-to-calm.png', 'Chaos to Calm', 'GiftStash · Gemini')">
-        <img src="images/giftstash/ditl-chaos-to-calm.png" alt="Day in the life">
+      <div class="gallery-item" data-category="giftstash" onclick="openLightbox('images/giftstash/ditl-chaos-to-calm.webp', 'Chaos to Calm', 'GiftStash · Gemini')">
+        <img loading="lazy" decoding="async" src="images/giftstash/ditl-chaos-to-calm.webp" alt="Day in the life">
         <div class="gallery-item-overlay"><div class="gallery-item-title">Chaos to Calm</div><div class="gallery-item-meta">GiftStash · Gemini</div></div>
       </div>
-      <div class="gallery-item" data-category="giftstash" onclick="openLightbox('images/giftstash/ditl-mias-stash.png', 'Mias Stash', 'GiftStash · Gemini')">
-        <img src="images/giftstash/ditl-mias-stash.png" alt="Mias stash">
+      <div class="gallery-item" data-category="giftstash" onclick="openLightbox('images/giftstash/ditl-mias-stash.webp', 'Mias Stash', 'GiftStash · Gemini')">
+        <img loading="lazy" decoding="async" src="images/giftstash/ditl-mias-stash.webp" alt="Mias stash">
         <div class="gallery-item-overlay"><div class="gallery-item-title">Mia's Gift Stash</div><div class="gallery-item-meta">GiftStash · Gemini</div></div>
       </div>
       
       <!-- Roblox -->
-      <div class="gallery-item" data-category="roblox" onclick="openLightbox('images/roblox/RobloxCottle_Victory.png', 'Victory Screen', 'Roblox School Adventures · Gemini')">
-        <img src="images/roblox/RobloxCottle_Victory.png" alt="Victory">
+      <div class="gallery-item" data-category="roblox" onclick="openLightbox('images/roblox/RobloxCottle_Victory.webp', 'Victory Screen', 'Roblox School Adventures · Gemini')">
+        <img loading="lazy" decoding="async" src="images/roblox/RobloxCottle_Victory.webp" alt="Victory">
         <div class="gallery-item-overlay"><div class="gallery-item-title">Victory Screen</div><div class="gallery-item-meta">Roblox · Gemini</div></div>
       </div>
-      <div class="gallery-item" data-category="roblox" onclick="openLightbox('images/roblox/RobloxCottle_PlayNow.png', 'Play Now', 'Roblox School Adventures · Gemini')">
-        <img src="images/roblox/RobloxCottle_PlayNow.png" alt="Play Now">
+      <div class="gallery-item" data-category="roblox" onclick="openLightbox('images/roblox/RobloxCottle_PlayNow.webp', 'Play Now', 'Roblox School Adventures · Gemini')">
+        <img loading="lazy" decoding="async" src="images/roblox/RobloxCottle_PlayNow.webp" alt="Play Now">
         <div class="gallery-item-overlay"><div class="gallery-item-title">Play Now</div><div class="gallery-item-meta">Roblox · Gemini</div></div>
       </div>
     </div>
@@ -533,14 +549,14 @@
       <div class="about-label">About</div>
       <div class="about-header-with-photo">
         <div class="about-photo">
-          <img src="/images/max-jaffe.jpg" alt="Max Jaffe" onerror="this.style.display='none'; this.parentElement.textContent='Photo coming soon';">
+          <img src="/images/max-jaffe.jpg" alt="Max Jaffe" onerror="this.parentElement.style.display='none';">
         </div>
         <h2>The approach matters</h2>
       </div>
       <div class="about-text">
         <p>Every project above started the same way: noticing friction that shouldn't exist. Not "what would be cool to build" but "why does this still suck?"</p>
         <p>My 15 years in measurement and analytics taught me to focus on outcomes, not outputs. A system isn't done when it's built—it's done when it changes behavior. Every project here gets iterated based on actual usage.</p>
-        <p>The pattern that emerged: <strong>platforms work better together than alone.</strong> Family HQ became the data layer. Focus Hub reads from it. Morning Rundown synthesizes across systems. Email Priority's classification logic gets reused. Building modular, API-first means each new tool makes the others more valuable.</p>
+        <p>The pattern that emerged: <strong>platforms work better together than alone.</strong> Five separate apps eventually became one platform, Jaffe HQ, with one shared database and one assistant. Building modular and API-first means each new tool makes the others more valuable.</p>
         <p>I'm based in Bronxville, NY. Outside of client work, I spend a lot of time thinking about the gap between the data tools that large organizations take for granted and what local businesses actually have access to. Jaffelytics is my attempt to close that gap — starting with search visibility, expanding into whatever problem matters most to the business in front of me.</p>
       </div>
     </div>
@@ -593,6 +609,17 @@
   </div>
 
   <script>
+    function toggleNav(btn) {
+      const nav = btn.closest('nav');
+      const open = nav.classList.toggle('open');
+      btn.setAttribute('aria-expanded', open);
+      btn.textContent = open ? 'Close' : 'Menu';
+    }
+    document.querySelectorAll('.nav-links a').forEach(a => a.addEventListener('click', () => {
+      const nav = document.querySelector('nav');
+      if (nav.classList.contains('open')) toggleNav(nav.querySelector('.nav-toggle'));
+    }));
+
     function toggleProject(header) { 
       const project = header.closest('.project'); 
       project.classList.toggle('expanded'); 
