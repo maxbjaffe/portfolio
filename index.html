@@ -3,609 +3,267 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Max Jaffe | Data, Analytics & AI — Founder of Jaffelytics</title>
-  <meta name="description" content="15 years in programmatic advertising at The Trade Desk and WPP. Now building AI-powered analytics and SEO solutions for local businesses in Westchester and Connecticut through Jaffelytics.">
-  <meta property="og:title" content="Max Jaffe | Data, Analytics & AI">
-  <meta property="og:description" content="15 years in programmatic advertising at The Trade Desk and WPP. Now building AI-powered analytics and SEO solutions for local businesses in Westchester and Connecticut through Jaffelytics.">
+  <title>Max Jaffe | Programmatic and AI Automation Leader</title>
+  <meta name="description" content="Programmatic and ad tech leader with 15 years at GroupM/WPP, The Trade Desk and Digital Matter. I build teams and the automation they run on. Resume, experience and live tools.">
+  <link rel="canonical" href="https://maxjaffe.ai/">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <meta property="og:title" content="Max Jaffe | Programmatic and AI Automation Leader">
+  <meta property="og:description" content="15 years at GroupM/WPP, The Trade Desk and Digital Matter. $2B+ in spend overseen, a team built from 0 to 130, and automation that cut YouTube setup from 2 hours to 20 minutes.">
   <meta property="og:url" content="https://maxjaffe.ai">
   <meta property="og:type" content="website">
+  <meta property="og:image" content="https://maxjaffe.ai/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://maxjaffe.ai/og-image.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Newsreader:ital,wght@0,400;0,600;1,400&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Newsreader:opsz,wght@6..72,500;6..72,600&display=swap" rel="stylesheet">
   <style>
     :root {
-      --bg-primary: #0a0a0b;
-      --bg-secondary: #111113;
-      --bg-card: #18181b;
-      --bg-card-hover: #1f1f23;
-      --text-primary: #fafafa;
-      --text-secondary: #a1a1aa;
-      --text-muted: #71717a;
-      --accent: #f59e0b;
-      --accent-dim: rgba(245, 158, 11, 0.15);
-      --border: #27272a;
-      --border-light: #3f3f46;
-      --gradient-warm: linear-gradient(135deg, #f59e0b 0%, #d97706 100%);
-      --font-display: 'Space Grotesk', sans-serif;
-      --font-body: 'Newsreader', Georgia, serif;
-      --font-mono: 'JetBrains Mono', monospace;
+      --bg: #0b0b0c;
+      --surface: #151413;
+      --surface-2: #1e1c1a;
+      --text: #f4f2ee;
+      --text-2: #c9c4bc;
+      --text-3: #a8a29a;
+      --accent: #f2a516;
+      --rule: #2e2b28;
+      --display: 'Newsreader', Georgia, serif;
+      --body: 'Inter', system-ui, -apple-system, sans-serif;
     }
     * { margin: 0; padding: 0; box-sizing: border-box; }
-    html { scroll-behavior: smooth; }
-    body { font-family: var(--font-body); background: var(--bg-primary); color: var(--text-primary); line-height: 1.7; font-size: 18px; }
-    body::before { content: ''; position: fixed; top: 0; left: 0; width: 100%; height: 100%; pointer-events: none; opacity: 0.03; background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E"); z-index: 1000; }
-    .container { max-width: 1200px; margin: 0 auto; padding: 0 2rem; }
-    nav { position: fixed; top: 0; left: 0; right: 0; z-index: 100; padding: 1.5rem 2rem; background: rgba(10, 10, 11, 0.8); backdrop-filter: blur(20px); border-bottom: 2px solid var(--accent); }
-    nav .container { display: flex; justify-content: space-between; align-items: center; }
-    .logo { font-family: var(--font-mono); font-weight: 500; font-size: 1.1rem; color: var(--text-primary); text-decoration: none; display: flex; align-items: center; gap: 0.5rem; }
-    .logo-prompt { color: var(--accent); }
-    .logo-cursor { display: inline-block; width: 0.6rem; height: 1.2rem; background: var(--accent); margin-left: 0.1rem; animation: blink 1s step-end infinite; }
-    @keyframes blink { 0%, 100% { opacity: 1; } 50% { opacity: 0; } }
-    .nav-links { display: flex; gap: 2rem; list-style: none; }
-    .nav-links a { font-family: var(--font-display); font-size: 0.875rem; font-weight: 500; color: var(--text-secondary); text-decoration: none; transition: color 0.2s; }
-    .nav-links a:hover { color: var(--accent); }
-    .hero { min-height: 100vh; display: flex; align-items: center; padding-top: 6rem; position: relative; overflow: hidden; }
-    .hero::before { content: ''; position: absolute; top: -50%; right: -20%; width: 800px; height: 800px; background: radial-gradient(circle, rgba(245, 158, 11, 0.08) 0%, transparent 70%); pointer-events: none; }
-    .hero-content { position: relative; z-index: 1; }
-    .hero-label { font-family: var(--font-mono); font-size: 0.875rem; color: var(--accent); text-transform: uppercase; letter-spacing: 0.1em; margin-bottom: 1.5rem; display: flex; align-items: center; gap: 0.75rem; }
-    .hero-label::before { content: ''; width: 2rem; height: 1px; background: var(--accent); }
-    .hero h1 { font-family: var(--font-display); font-size: clamp(3rem, 8vw, 5.5rem); font-weight: 700; line-height: 1.1; margin-bottom: 1.5rem; max-width: 900px; }
-    .hero h1 .highlight { background: var(--gradient-warm); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
-    .hero-description { font-size: 1.25rem; color: var(--text-secondary); max-width: 600px; margin-bottom: 2.5rem; }
-    .hero-stats { display: flex; gap: 3rem; padding-top: 2rem; border-top: 1px solid var(--border); }
-    .stat { display: flex; flex-direction: column; }
-    .stat-number { font-family: var(--font-display); font-size: 2.5rem; font-weight: 700; color: var(--accent); }
-    .stat-label { font-family: var(--font-mono); font-size: 0.75rem; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.05em; }
-    .hero-ctas { display: flex; gap: 1rem; margin-bottom: 2.5rem; flex-wrap: wrap; }
-    .btn-primary { font-family: var(--font-display); font-size: 1rem; font-weight: 600; padding: 1rem 2rem; background: var(--gradient-warm); color: var(--bg-primary); border-radius: 0.5rem; text-decoration: none; transition: all 0.2s; display: inline-block; }
-    .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 8px 24px rgba(245, 158, 11, 0.3); }
-    .btn-secondary { font-family: var(--font-display); font-size: 1rem; font-weight: 500; padding: 1rem 2rem; background: transparent; color: var(--text-secondary); border: 1px solid var(--border-light); border-radius: 0.5rem; text-decoration: none; transition: all 0.2s; display: inline-block; }
-    .btn-secondary:hover { border-color: var(--accent); color: var(--accent); }
+    html { scroll-behavior: smooth; scroll-padding-top: 5rem; }
+    body { font-family: var(--body); background: var(--bg); color: var(--text); font-size: 17px; line-height: 1.6; }
+    img { max-width: 100%; display: block; }
+    a { color: var(--accent); }
+    .container { max-width: 1160px; margin: 0 auto; padding: 0 1.5rem; }
+    h1, h2, h3 { font-family: var(--display); font-weight: 600; letter-spacing: -0.015em; line-height: 1.1; }
+    h2 { font-size: clamp(2rem, 4vw, 2.75rem); margin-bottom: 1rem; }
+    h3 { font-size: 1.6rem; }
+    .intro { color: var(--text-2); max-width: 62ch; font-size: 1.1rem; }
+    section { padding: 5.5rem 0; }
 
-    /* Work With Me Section */
-    .work-with-me { padding: 6rem 0; background: #0f172a; border-top: 1px solid rgba(245, 158, 11, 0.2); border-bottom: 1px solid rgba(245, 158, 11, 0.2); }
-    .work-with-me .section-label { color: var(--accent); }
-    .work-with-me .section-title { color: #f8fafc; margin-bottom: 3rem; }
-    .wwm-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: start; }
-    .wwm-copy { color: #94a3b8; font-size: 1.05rem; line-height: 1.8; }
-    .wwm-copy p { margin-bottom: 1.25rem; }
-    .wwm-photo { display: flex; flex-direction: column; align-items: center; margin-top: 2.5rem; }
-    .wwm-photo-frame { width: 200px; height: 200px; border-radius: 50%; background: #334155; display: flex; align-items: center; justify-content: center; color: #94a3b8; font-family: var(--font-display); font-size: 0.9rem; overflow: hidden; border: 3px solid rgba(245, 158, 11, 0.3); }
-    .wwm-photo-frame img { width: 100%; height: 100%; object-fit: cover; }
-    .wwm-photo-name { font-family: var(--font-display); font-weight: 600; color: #f8fafc; margin-top: 1rem; font-size: 1.1rem; }
-    .wwm-photo-role { font-family: var(--font-mono); font-size: 0.8rem; color: #64748b; margin-top: 0.25rem; }
-    .wwm-services { background: #1e293b; border: 1px solid #334155; border-radius: 1rem; padding: 2.5rem; }
-    .wwm-services h3 { font-family: var(--font-display); font-size: 1.5rem; font-weight: 600; color: #f8fafc; margin-bottom: 2rem; }
-    .service-item { display: flex; gap: 1rem; margin-bottom: 1.75rem; align-items: flex-start; }
-    .service-icon { font-size: 1.5rem; flex-shrink: 0; line-height: 1; margin-top: 0.1rem; }
-    .service-text h4 { font-family: var(--font-display); font-size: 1rem; font-weight: 600; color: #e2e8f0; margin-bottom: 0.25rem; }
-    .service-text p { font-size: 0.9rem; color: #94a3b8; margin: 0; line-height: 1.5; }
-    .wwm-cta { margin-top: 2rem; padding-top: 2rem; border-top: 1px solid #334155; }
-    .wwm-cta .btn-primary { display: block; text-align: center; font-size: 1.1rem; padding: 1.1rem 2rem; }
-    .wwm-cta-secondary { display: block; text-align: center; margin-top: 1rem; font-family: var(--font-display); font-size: 0.9rem; color: #94a3b8; }
-    .wwm-cta-secondary a { color: var(--accent); text-decoration: none; }
-    .wwm-cta-secondary a:hover { text-decoration: underline; }
+    /* Nav */
+    nav { position: fixed; top: 0; left: 0; right: 0; z-index: 100; background: rgba(11, 11, 12, 0.9); backdrop-filter: blur(16px); }
+    nav .container { display: flex; justify-content: space-between; align-items: center; min-height: 4rem; gap: 1rem; }
+    .logo { font-weight: 600; font-size: 1.05rem; color: var(--text); text-decoration: none; }
+    .nav-links { display: flex; gap: 1.75rem; list-style: none; align-items: center; }
+    .nav-links a { font-size: 0.95rem; color: var(--text-2); text-decoration: none; }
+    .nav-links a:hover { color: var(--text); }
+    .nav-links .nav-cta { color: var(--bg); background: var(--accent); padding: 0.45rem 0.95rem; border-radius: 6px; font-weight: 600; }
+    .nav-links .nav-cta:hover { color: var(--bg); }
+    .nav-toggle { display: none; background: var(--surface-2); border: 0; border-radius: 6px; color: var(--text); font: 500 0.95rem var(--body); padding: 0.5rem 0.9rem; cursor: pointer; }
 
-    /* Active Badge for Jaffelytics card */
-    .project-badge { font-family: var(--font-mono); font-size: 0.7rem; color: #22c55e; display: flex; align-items: center; gap: 0.4rem; position: absolute; top: 2rem; right: 2.5rem; }
-    .project-badge::before { content: ''; width: 6px; height: 6px; background: #22c55e; border-radius: 50%; }
-    .project-header { position: relative; }
+    /* Buttons */
+    .btn { display: inline-block; font-weight: 600; font-size: 1rem; padding: 0.85rem 1.5rem; border-radius: 8px; text-decoration: none; background: var(--accent); color: #111; }
+    .btn:hover { filter: brightness(1.08); }
+    .btn-quiet { background: var(--surface-2); color: var(--text); }
+    .text-link { color: var(--text); font-weight: 500; text-decoration: underline; text-underline-offset: 4px; text-decoration-color: var(--accent); }
+    .actions { display: flex; flex-wrap: wrap; gap: 0.9rem 1.5rem; align-items: center; }
 
-    /* About photo placeholder */
-    .about-photo { width: 200px; height: 200px; border-radius: 50%; background: #334155; display: flex; align-items: center; justify-content: center; color: #94a3b8; font-family: var(--font-display); font-size: 0.9rem; overflow: hidden; border: 3px solid rgba(245, 158, 11, 0.3); flex-shrink: 0; }
-    .about-photo img { width: 100%; height: 100%; object-fit: cover; }
-    .about-header-with-photo { display: flex; gap: 2rem; align-items: center; margin-bottom: 1.5rem; }
+    /* Hero */
+    .hero { padding: 9rem 0 4rem; }
+    .hero-grid { display: flex; gap: 3.5rem; align-items: center; }
+    .hero-copy { flex: 1 1 0; min-width: 0; }
+    .hero h1 { font-size: clamp(2.6rem, 6vw, 4.25rem); line-height: 1.04; margin-bottom: 1.5rem; max-width: 16ch; text-wrap: balance; }
+    .hero-sub { font-size: 1.2rem; color: var(--text-2); max-width: 54ch; margin-bottom: 2rem; }
+    .hero-photo { flex: 0 0 300px; }
+    .hero-photo img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; border-radius: 10px; }
 
-    .projects { padding: 8rem 0; }
-    .section-header { margin-bottom: 4rem; }
-    .section-label { font-family: var(--font-mono); font-size: 0.875rem; color: var(--accent); text-transform: uppercase; letter-spacing: 0.1em; margin-bottom: 1rem; }
-    .section-title { font-family: var(--font-display); font-size: 2.5rem; font-weight: 600; }
-    .section-intro { color: var(--text-secondary); font-size: 1.1rem; max-width: 700px; margin-top: 1rem; }
-    .project { background: var(--bg-card); border: 1px solid var(--border); border-radius: 1rem; margin-bottom: 2rem; overflow: hidden; transition: all 0.3s ease; }
-    .project:hover { background: var(--bg-card-hover); border-color: var(--border-light); transform: translateY(-2px); }
-    .project-header { padding: 2rem 2.5rem; cursor: pointer; display: grid; grid-template-columns: 1fr auto; gap: 2rem; align-items: start; }
-    .project-meta { display: flex; flex-direction: column; gap: 0.75rem; }
-    .project-category { font-family: var(--font-mono); font-size: 0.75rem; color: var(--accent); text-transform: uppercase; letter-spacing: 0.05em; }
-    .project-title { font-family: var(--font-display); font-size: 1.75rem; font-weight: 600; line-height: 1.3; }
-    .project-tagline { color: var(--text-secondary); font-size: 1.1rem; }
-    .project-toggle { width: 3rem; height: 3rem; border: 1px solid var(--border); border-radius: 50%; display: flex; align-items: center; justify-content: center; color: var(--text-muted); transition: all 0.3s; flex-shrink: 0; }
-    .project:hover .project-toggle { border-color: var(--accent); color: var(--accent); }
-    .project.expanded .project-toggle { transform: rotate(45deg); background: var(--accent); border-color: var(--accent); color: var(--bg-primary); }
-    .project-content { display: none; padding: 0 2.5rem 2.5rem; border-top: 1px solid var(--border); }
-    .project.expanded .project-content { display: block; }
-    .case-study { display: grid; grid-template-columns: repeat(2, 1fr); gap: 2rem; padding-top: 2rem; }
-    .case-block { padding: 1.5rem; background: var(--bg-secondary); border-radius: 0.75rem; border: 1px solid var(--border); }
-    .case-block.full-width { grid-column: 1 / -1; }
-    .case-label { font-family: var(--font-mono); font-size: 0.7rem; color: var(--accent); text-transform: uppercase; letter-spacing: 0.1em; margin-bottom: 0.75rem; }
-    .case-block h4 { font-family: var(--font-display); font-size: 1rem; font-weight: 600; margin-bottom: 0.5rem; }
-    .case-block p, .case-block ul { color: var(--text-secondary); font-size: 0.95rem; line-height: 1.6; }
-    .case-block ul { padding-left: 1.25rem; }
-    .case-block li { margin-bottom: 0.35rem; }
-    .tech-stack { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 1rem; }
-    .tech-tag { font-family: var(--font-mono); font-size: 0.7rem; padding: 0.35rem 0.75rem; background: var(--accent-dim); color: var(--accent); border-radius: 2rem; border: 1px solid rgba(245, 158, 11, 0.3); }
+    /* Proof strip */
+    .proof { background: var(--surface); padding: 2.25rem 0; }
+    .proof-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.5rem; }
+    .proof b { display: block; font-family: var(--display); font-size: clamp(1.9rem, 3.5vw, 2.6rem); font-weight: 600; line-height: 1.1; }
+    .proof span { color: var(--text-3); font-size: 1rem; }
 
-    /* Project Hero Image */
-    .project-hero { width: 100%; max-height: 400px; object-fit: cover; border-radius: 0.75rem; margin-bottom: 2rem; border: 1px solid var(--border); cursor: pointer; transition: transform 0.3s, border-color 0.3s; }
-    .project-hero:hover { border-color: var(--accent); transform: scale(1.01); }
+    /* Jaffelytics line */
+    .side-note { background: var(--surface-2); padding: 1.1rem 0; color: var(--text-2); font-size: 1rem; }
 
-    /* Universe Overview */
-    .universe { padding: 4rem 0; border-bottom: 1px solid var(--border); }
-    .universe-visual { width: 100%; max-width: 900px; margin: 0 auto; border-radius: 1rem; border: 1px solid var(--border); cursor: pointer; transition: transform 0.3s, border-color 0.3s; }
-    .universe-visual:hover { border-color: var(--accent); transform: scale(1.01); }
-    .universe-caption { text-align: center; margin-top: 1.5rem; color: var(--text-secondary); font-size: 1rem; max-width: 600px; margin-left: auto; margin-right: auto; }
-    
-    /* Project Images */
-    .project-images { display: flex; gap: 0.75rem; flex-wrap: wrap; margin-top: 1rem; }
-    .project-thumb { width: 80px; height: 80px; border-radius: 0.5rem; object-fit: cover; border: 2px solid var(--border); cursor: pointer; transition: all 0.2s; }
-    .project-thumb:hover { border-color: var(--accent); transform: scale(1.05); }
-    
-    /* Gallery Section */
-    .gallery { padding: 8rem 0; background: var(--bg-secondary); border-top: 1px solid var(--border); }
-    .gallery-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 1rem; }
-    .gallery-item { position: relative; border-radius: 0.75rem; overflow: hidden; cursor: pointer; aspect-ratio: 1; background: var(--bg-card); border: 1px solid var(--border); transition: all 0.3s; }
-    .gallery-item:hover { transform: translateY(-4px); border-color: var(--accent); box-shadow: 0 20px 40px rgba(0,0,0,0.3); }
-    .gallery-item img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.3s; }
-    .gallery-item:hover img { transform: scale(1.05); }
-    .gallery-item-overlay { position: absolute; bottom: 0; left: 0; right: 0; padding: 1rem; background: linear-gradient(transparent, rgba(0,0,0,0.9)); opacity: 0; transition: opacity 0.3s; }
-    .gallery-item:hover .gallery-item-overlay { opacity: 1; }
-    .gallery-item-title { font-family: var(--font-display); font-size: 0.85rem; font-weight: 600; margin-bottom: 0.25rem; }
-    .gallery-item-meta { font-family: var(--font-mono); font-size: 0.65rem; color: var(--accent); text-transform: uppercase; }
-    
-    /* Avatar Grid - Special circular layout */
-    .avatar-showcase { display: flex; flex-wrap: wrap; gap: 1rem; justify-content: center; margin-bottom: 3rem; padding: 2rem; background: var(--bg-card); border-radius: 1rem; border: 1px solid var(--border); }
-    .avatar-item { width: 80px; height: 80px; border-radius: 50%; overflow: hidden; border: 3px solid var(--border); transition: all 0.3s; cursor: pointer; }
-    .avatar-item:hover { border-color: var(--accent); transform: scale(1.15); z-index: 10; }
-    .avatar-item img { width: 100%; height: 100%; object-fit: cover; }
-    
-    /* Lightbox */
-    .lightbox { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.95); z-index: 1000; align-items: center; justify-content: center; padding: 2rem; }
-    .lightbox.active { display: flex; }
-    .lightbox-content { max-width: 90vw; max-height: 90vh; position: relative; }
-    .lightbox-content img { max-width: 100%; max-height: 85vh; border-radius: 0.5rem; }
-    .lightbox-info { margin-top: 1rem; text-align: center; }
-    .lightbox-title { font-family: var(--font-display); font-size: 1.25rem; margin-bottom: 0.5rem; }
-    .lightbox-meta { font-family: var(--font-mono); font-size: 0.75rem; color: var(--accent); }
-    .lightbox-close { position: absolute; top: -3rem; right: 0; background: none; border: none; color: var(--text-primary); font-size: 2rem; cursor: pointer; opacity: 0.7; transition: opacity 0.2s; }
-    .lightbox-close:hover { opacity: 1; }
-    
-    /* About Section */
-    .about { padding: 8rem 0; border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); }
-    .about-grid { display: grid; grid-template-columns: 1fr 1.5fr; gap: 4rem; align-items: start; }
-    .about-label { font-family: var(--font-mono); font-size: 0.875rem; color: var(--accent); text-transform: uppercase; letter-spacing: 0.1em; margin-bottom: 1rem; }
-    .about h2 { font-family: var(--font-display); font-size: 2rem; font-weight: 600; margin-bottom: 0; }
-    .about-text p { color: var(--text-secondary); margin-bottom: 1.25rem; }
-    .about-text p:last-child { margin-bottom: 0; }
-    .expertise-list { list-style: none; display: grid; gap: 1rem; }
-    .expertise-item { display: flex; align-items: flex-start; gap: 1rem; padding: 1rem; background: var(--bg-card); border-radius: 0.5rem; border: 1px solid var(--border); }
-    .expertise-icon { width: 2.5rem; height: 2.5rem; background: var(--accent-dim); border-radius: 0.5rem; display: flex; align-items: center; justify-content: center; color: var(--accent); flex-shrink: 0; }
-    .expertise-content h4 { font-family: var(--font-display); font-size: 0.95rem; font-weight: 600; margin-bottom: 0.25rem; }
-    .expertise-content p { font-size: 0.85rem; color: var(--text-muted); margin: 0; }
-    footer { padding: 4rem 0; text-align: center; }
-    .footer-content { display: flex; flex-direction: column; align-items: center; gap: 1.5rem; }
-    .contact-links { display: flex; gap: 1.5rem; }
-    .contact-links a { font-family: var(--font-display); font-size: 0.875rem; color: var(--text-secondary); text-decoration: none; padding: 0.75rem 1.5rem; border: 1px solid var(--border); border-radius: 2rem; transition: all 0.2s; }
-    .contact-links a:hover { border-color: var(--accent); color: var(--accent); }
-    .contact-intro { color: var(--text-secondary); font-size: 1.1rem; max-width: 500px; text-align: center; margin-bottom: 0.5rem; }
-    .footer-note { font-family: var(--font-mono); font-size: 0.75rem; color: var(--text-muted); }
-    
-    /* Gallery Filters */
-    .gallery-filters { display: flex; gap: 0.75rem; margin-bottom: 2rem; flex-wrap: wrap; }
-    .filter-btn { font-family: var(--font-mono); font-size: 0.75rem; padding: 0.5rem 1rem; background: transparent; border: 1px solid var(--border); color: var(--text-secondary); border-radius: 2rem; cursor: pointer; transition: all 0.2s; }
-    .filter-btn:hover, .filter-btn.active { background: var(--accent); border-color: var(--accent); color: var(--bg-primary); }
-    
-    /* Mobile menu */
-    .nav-toggle { display: none; background: none; border: 1px solid var(--border-light); border-radius: 0.4rem; color: var(--text-primary); font-family: var(--font-display); font-size: 0.85rem; padding: 0.45rem 0.8rem; cursor: pointer; }
-    /* Hiring section */
-    .hiring { padding: 5rem 0; border-top: 1px solid var(--border); }
-    .hiring-grid { display: grid; grid-template-columns: 1.1fr 1fr; gap: 3rem; align-items: start; }
-    .hiring-summary p { color: var(--text-secondary); margin-bottom: 1.25rem; }
-    .hiring-links { display: flex; gap: 1rem; flex-wrap: wrap; margin-top: 1.5rem; }
-    .timeline { list-style: none; border-left: 2px solid var(--border-light); padding-left: 1.5rem; }
-    .timeline li { position: relative; margin-bottom: 1.75rem; }
-    .timeline li::before { content: ''; position: absolute; left: calc(-1.5rem - 7px); top: 0.55rem; width: 12px; height: 12px; border-radius: 50%; background: var(--accent); }
-    .timeline .tl-org { font-family: var(--font-display); font-weight: 600; font-size: 1.1rem; }
-    .timeline .tl-role { font-family: var(--font-mono); font-size: 0.8rem; color: var(--accent); text-transform: uppercase; letter-spacing: 0.04em; }
-    .timeline p { color: var(--text-secondary); font-size: 1rem; margin-top: 0.35rem; }
-    @media (max-width: 768px) {
-      .nav-toggle { display: inline-block; }
-      nav.open .nav-links { display: flex; flex-direction: column; gap: 1.1rem; position: absolute; top: 100%; left: 0; right: 0; padding: 1.25rem 2rem 1.5rem; background: rgba(10, 10, 11, 0.97); border-bottom: 2px solid var(--accent); }
-      .hiring-grid { grid-template-columns: 1fr; gap: 2.5rem; }
+    /* Experience */
+    .exp-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); gap: 3.5rem; align-items: start; margin-top: 2rem; }
+    .exp-summary p { color: var(--text-2); margin-bottom: 1.25rem; }
+    .timeline { list-style: none; border-left: 2px solid var(--rule); padding-left: 1.5rem; }
+    .timeline li { margin-bottom: 1.9rem; }
+    .tl-org { font-weight: 600; font-size: 1.15rem; }
+    .tl-role { color: var(--text-3); font-size: 0.95rem; }
+    .timeline p { color: var(--text-2); font-size: 1rem; margin-top: 0.35rem; }
+
+    /* Built */
+    .built { background: var(--surface); }
+    .cards { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.75rem; margin-top: 2.5rem; }
+    .card { background: var(--bg); border-radius: 12px; overflow: hidden; display: flex; flex-direction: column; }
+    .card img { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; object-position: top; }
+    .card-body { padding: 1.6rem 1.75rem 1.9rem; display: flex; flex-direction: column; gap: 0.75rem; flex: 1; }
+    .card-kind { color: var(--text-3); font-size: 0.95rem; }
+    .card p { color: var(--text-2); font-size: 1rem; }
+    .card-stat { font-family: var(--display); font-size: 1.5rem; font-weight: 600; color: var(--text); }
+    .card-stat small { font-family: var(--body); font-size: 0.95rem; font-weight: 400; color: var(--text-3); margin-left: 0.4rem; }
+    .card .actions { margin-top: auto; padding-top: 0.5rem; }
+    .card-text-only { background: var(--surface-2); }
+    .more-built { margin-top: 2.5rem; color: var(--text-2); }
+
+    /* About */
+    .about-grid { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: 3.5rem; align-items: start; }
+    .about-text p { color: var(--text-2); margin-bottom: 1.25rem; }
+    .skills { list-style: none; display: grid; gap: 1.25rem; }
+    .skills h4 { font-size: 1.05rem; font-weight: 600; }
+    .skills p { color: var(--text-3); font-size: 1rem; }
+
+    /* Contact */
+    footer { background: var(--surface); padding: 5rem 0 3rem; }
+    footer h2 { max-width: 20ch; }
+    footer .actions { margin: 2rem 0 3rem; }
+    .footer-note { color: var(--text-3); font-size: 0.95rem; }
+
+    @media (max-width: 860px) {
+      .hero-grid { flex-direction: column-reverse; align-items: flex-start; gap: 2rem; }
+      .hero-photo { flex: none; width: 160px; }
+      .hero-photo img { aspect-ratio: 1; border-radius: 50%; }
+      .exp-grid, .about-grid, .cards { grid-template-columns: minmax(0, 1fr); gap: 2.5rem; }
     }
-    @media (max-width: 768px) { .case-study { grid-template-columns: 1fr; } .about-grid { grid-template-columns: 1fr; gap: 2rem; } .hero-stats { flex-wrap: wrap; gap: 2rem; } .nav-links { display: none; } .project-header { grid-template-columns: 1fr auto; } .gallery-grid { grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); } .wwm-grid { grid-template-columns: 1fr; gap: 2.5rem; } .hero-ctas { flex-direction: column; } .hero-ctas .btn-primary, .hero-ctas .btn-secondary { text-align: center; } .about-header-with-photo { flex-direction: column; align-items: flex-start; } .about-photo { width: 120px; height: 120px; } .wwm-photo-frame { width: 150px; height: 150px; } .project-badge { position: static; margin-top: 0.5rem; } .work-with-me .section-title { font-size: 1.75rem; } }
+    @media (max-width: 720px) {
+      .nav-toggle { display: inline-block; }
+      .nav-links { display: none; }
+      nav.open .nav-links { display: flex; flex-direction: column; align-items: flex-start; gap: 1.1rem; position: absolute; top: 100%; left: 0; right: 0; padding: 1.25rem 1.5rem 1.5rem; background: rgba(11, 11, 12, 0.98); }
+      .hero { padding-top: 7rem; }
+      .proof-grid { grid-template-columns: minmax(0, 1fr); gap: 1rem; }
+      section { padding: 4rem 0; }
+    }
   </style>
 </head>
 <body>
-  <nav><div class="container"><a href="#" class="logo"><span class="logo-prompt">>_</span> Max Jaffe.ai<span class="logo-cursor"></span></a><button class="nav-toggle" aria-expanded="false" aria-controls="nav-links" onclick="toggleNav(this)">Menu</button><ul class="nav-links" id="nav-links"><li><a href="#hiring">Hiring?</a></li><li><a href="#work-with-me">Work With Me</a></li><li><a href="#projects">Projects</a></li><li><a href="#about">About</a></li><li><a href="#contact">Contact</a></li><li><a href="/sdf-studio">SDF Studio</a></li><li><a href="/lab" style="color:var(--accent)">The Lab ↗</a></li></ul></div></nav>
+  <nav><div class="container">
+    <a href="#" class="logo">Max Jaffe</a>
+    <button class="nav-toggle" aria-expanded="false" aria-controls="nav-links" onclick="toggleNav(this)">Menu</button>
+    <ul class="nav-links" id="nav-links">
+      <li><a href="#experience">Experience</a></li>
+      <li><a href="#built">What I've built</a></li>
+      <li><a href="/lab">The Lab</a></li>
+      <li><a href="#contact">Contact</a></li>
+      <li><a href="/resume.pdf" target="_blank" rel="noopener" class="nav-cta">Resume</a></li>
+    </ul>
+  </div></nav>
 
-  <section class="hero"><div class="container"><div class="hero-content">
-    <div class="hero-label">Data · Analytics · AI & Automation</div>
-    <h1>I find the problems your competitors <span class="highlight">haven't solved yet.</span></h1>
-    <p class="hero-description">15 years leading programmatic and ad tech teams at GroupM/WPP, The Trade Desk and Digital Matter taught me to follow the data until the answer is uncomfortable. Now I build the AI and automation that makes media teams faster, and the systems below are the proof.</p>
-    <div class="hero-ctas">
-      <a href="#hiring" class="btn-primary">Hiring? Start Here ↓</a>
-      <a href="/sdf-studio" class="btn-secondary">Try SDF Studio →</a>
-      <a href="https://jaffelytics.com" target="_blank" rel="noopener noreferrer" class="btn-secondary">Local business? Jaffelytics →</a>
+  <header class="hero"><div class="container hero-grid">
+    <div class="hero-copy">
+      <h1>I build programmatic teams, and the tools they run on.</h1>
+      <p class="hero-sub">Programmatic and ad tech leader with 15 years at GroupM/WPP, The Trade Desk and Digital Matter. I'm looking for a director-level role in programmatic, ad tech or AI automation.</p>
+      <div class="actions">
+        <a href="/resume.pdf" target="_blank" rel="noopener" class="btn">Get my resume</a>
+        <a href="/sdf-studio" class="text-link">Try SDF Studio, a live demo</a>
+      </div>
     </div>
-    <div class="hero-stats"><div class="stat"><span class="stat-number">$2B+</span><span class="stat-label">Global Spend Overseen</span></div><div class="stat"><span class="stat-number">0 → 130</span><span class="stat-label">Team Built at GroupM</span></div><div class="stat"><span class="stat-number">Live</span><span class="stat-label">AI Tools You Can Try</span></div></div>
-  </div></div></section>
+    <!-- Headshot: add images/max-jaffe.jpg (portrait, about 800x1000) and it appears here. Until then this block removes itself. -->
+    <div class="hero-photo"><img src="/images/max-jaffe.jpg" alt="Max Jaffe" width="300" height="375" onerror="this.closest('.hero-photo').remove()"></div>
+  </div></header>
 
+  <div class="proof"><div class="container proof-grid">
+    <div><b>$2B+</b><span>global programmatic spend overseen</span></div>
+    <div><b>0 to 130</b><span>people in the US practice I built at GroupM</span></div>
+    <div><b>2 hrs to 20 min</b><span>YouTube campaign setup with SDF Builder</span></div>
+  </div></div>
 
-  <!-- Hiring -->
-  <section class="hiring" id="hiring"><div class="container">
-    <div class="section-header">
-      <div class="section-label">For Hiring Teams</div>
-      <h2 class="section-title">The 30-second version</h2>
-    </div>
-    <div class="hiring-grid">
-      <div class="hiring-summary">
+  <div class="side-note"><div class="container">Run a local business? My SEO and AI search practice is <a href="https://jaffelytics.com" target="_blank" rel="noopener noreferrer">Jaffelytics</a>.</div></div>
+
+  <section id="experience"><div class="container">
+    <h2>The 30-second version</h2>
+    <div class="exp-grid">
+      <div class="exp-summary">
         <p>I'm a programmatic and ad tech leader who builds both the practice and the tools that run it. Over 15+ years across agency, holdco and platform, I scaled a team from zero to 130, grew US programmatic revenue from $300MM to $700MM+, and oversaw $2B+ in global spend.</p>
-        <p>In 2026 I led the programmatic practice at Digital Matter and built the automation behind it, including the tool that became <a href="/sdf-studio" style="color: var(--accent);">SDF Studio</a>. I'm looking for a director-level role or above in programmatic, ad tech, or AI and automation in marketing.</p>
-        <div class="hiring-links">
-          <a href="/resume.pdf" target="_blank" rel="noopener" class="btn-primary">Resume (PDF) →</a>
-          <a href="https://www.linkedin.com/in/maxjaffe" target="_blank" rel="noopener noreferrer" class="btn-secondary">LinkedIn →</a>
-          <a href="mailto:maxbjaffe@gmail.com" class="btn-secondary">Email me</a>
+        <p>In 2026 I led the programmatic practice at Digital Matter and built the automation behind it, including the tool that became <a href="/sdf-studio">SDF Studio</a>. I'm looking for a director-level role or above in programmatic, ad tech, or AI and automation in marketing.</p>
+        <div class="actions">
+          <a href="/resume.pdf" target="_blank" rel="noopener" class="btn">Resume (PDF)</a>
+          <a href="https://www.linkedin.com/in/maxjaffe" target="_blank" rel="noopener noreferrer" class="btn btn-quiet">LinkedIn</a>
+          <a href="mailto:maxbjaffe@gmail.com" class="text-link">maxbjaffe@gmail.com</a>
         </div>
       </div>
       <ol class="timeline">
-        <li><div class="tl-role">2026 · Senior Director, Programmatic</div><div class="tl-org">Digital Matter</div><p>Led the programmatic practice and owned automation and AI. Built SDF Builder, which cut YouTube campaign setup from 2 hours to 20 minutes.</p></li>
-        <li><div class="tl-role">2023–2025 · Director, Client Services</div><div class="tl-org">The Trade Desk</div><p>Led six account managers and traders on enterprise accounts, managing $70–100MM in programmatic investment. Every account beat its growth target.</p></li>
-        <li><div class="tl-role">2022–2023 · Head of Activation &amp; Analytics</div><div class="tl-org">Media by Mother</div><p>Built and led search, social, programmatic, ad ops and analytics across the US client portfolio.</p></li>
-        <li><div class="tl-role">2010–2022 · Managing Partner, VP Global Programmatic Practice Lead</div><div class="tl-org">GroupM / WPP</div><p>Built the US programmatic practice from zero to 130 people, grew US programmatic revenue from $300MM to $700MM+, then oversaw $2B+ in global programmatic spend.</p></li>
-        <li><div class="tl-role">2026 · Founder</div><div class="tl-org">Jaffelytics</div><p>SEO and AI search visibility for local businesses, built on my own audit platform.</p></li>
+        <li><div class="tl-org">Digital Matter</div><div class="tl-role">Senior Director, Programmatic · 2026</div><p>Led the programmatic practice and owned automation and AI. Built SDF Builder, which cut YouTube campaign setup from 2 hours to 20 minutes.</p></li>
+        <li><div class="tl-org">The Trade Desk</div><div class="tl-role">Director, Client Services · 2023 to 2025</div><p>Led six account managers and traders on enterprise accounts, managing $70–100MM in programmatic investment. Every account beat its growth target.</p></li>
+        <li><div class="tl-org">Media by Mother</div><div class="tl-role">Head of Activation &amp; Analytics · 2022 to 2023</div><p>Built and led search, social, programmatic, ad ops and analytics across the US client portfolio.</p></li>
+        <li><div class="tl-org">GroupM / WPP</div><div class="tl-role">Managing Partner, VP Global Programmatic Practice Lead · 2010 to 2022</div><p>Built the US programmatic practice from zero to 130 people, grew US programmatic revenue from $300MM to $700MM+, then oversaw $2B+ in global programmatic spend.</p></li>
+        <li><div class="tl-org">Jaffelytics</div><div class="tl-role">Founder · 2026</div><p>SEO and AI search visibility for local businesses, built on my own audit platform.</p></li>
       </ol>
     </div>
   </div></section>
 
-  <section class="universe"><div class="container">
-    <img src="images/Maxs Project Universe visual v2.webp" class="universe-visual" onclick="openLightbox(this.src, 'The Project Universe', 'How the systems connect')" alt="Overview of connected project systems">
-    <p class="universe-caption">Every system talks to every other system. Shared data layers, reusable classification logic, and APIs that compose. Build once, leverage everywhere.</p>
+  <section class="built" id="built"><div class="container">
+    <h2>What I've built</h2>
+    <p class="intro">Working tools, not slides. Each one started as a real problem, and each is live today.</p>
+    <div class="cards">
+
+      <article class="card">
+        <img src="images/sdf-studio.webp" alt="SDF Studio showing a media plan's line items with new and changed rows flagged" width="1280" height="800" loading="lazy" decoding="async">
+        <div class="card-body">
+          <div class="card-kind">Programmatic automation</div>
+          <h3>SDF Studio</h3>
+          <p>Media plan in, DV360 Structured Data Files out. It checks budgets, flights and frequency, diffs the plan against what's live, and exports only the changes. Runs entirely in the browser.</p>
+          <div class="card-stat">2 hrs to 20 min<small>setup time with the internal version</small></div>
+          <div class="actions"><a href="/sdf-studio" class="btn">Try the demo</a></div>
+        </div>
+      </article>
+
+      <article class="card">
+        <img src="images/tiger-arcade.webp" alt="The Tuckahoe Tiger Arcade lobby with a grid of 15 game cabinets" width="1280" height="430" loading="lazy" decoding="async">
+        <div class="card-body">
+          <div class="card-kind">Games and learning</div>
+          <h3>Tuckahoe Tiger Arcade</h3>
+          <p>An arcade of original browser games I build for Tuckahoe kids, made to run on school Chromebooks, iPads and phones. Every run logs skill data like reaction time and timing, and a weekly check-up turns that data into fixes.</p>
+          <div class="card-stat">15 games<small>tuned weekly from play data</small></div>
+          <div class="actions"><a href="https://tuckahoearcade.com" target="_blank" rel="noopener noreferrer" class="btn">Play the arcade</a><a href="/lab#arcade" class="text-link">How it works</a></div>
+        </div>
+      </article>
+
+      <article class="card">
+        <img src="images/Family Hub.webp" alt="Illustration of Jaffe HQ connecting family apps into one platform" width="1600" height="893" loading="lazy" decoding="async">
+        <div class="card-body">
+          <div class="card-kind">Platform consolidation</div>
+          <h3>Jaffe HQ &amp; Sage</h3>
+          <p>One family platform with one assistant you can ask, replacing five separate apps. School email becomes dated tasks, Todoist and Google Calendar stay the source of truth, and nightly stories and a daily paper are generated on the same data.</p>
+          <div class="card-stat">5 apps to 1<small>one database, one assistant</small></div>
+          <div class="actions"><a href="/lab" class="text-link">See the architecture in The Lab</a></div>
+        </div>
+      </article>
+
+      <article class="card card-text-only">
+        <div class="card-body">
+          <div class="card-kind">Live platform</div>
+          <h3>Jaffelytics</h3>
+          <p>SEO and AI search visibility for local businesses. A 13-dimension site audit runs in under 30 seconds, with a 0 to 100 health score, an AI visibility check and a plain-English report for owners.</p>
+          <div class="card-stat">Under 30 sec<small>for a full 13-part audit</small></div>
+          <div class="actions"><a href="https://jaffelytics.com" target="_blank" rel="noopener noreferrer" class="btn btn-quiet">Visit Jaffelytics</a></div>
+        </div>
+      </article>
+
+    </div>
+    <p class="more-built">More builds, including GiftStash, Study Buddy and the school dashboard, are in <a href="/lab#family-builds">The Lab</a>.</p>
   </div></section>
 
-  <!-- Work With Me -->
-  <section class="work-with-me" id="work-with-me"><div class="container">
-    <div class="section-header">
-      <div class="section-label">For Local Businesses in Westchester & Connecticut</div>
-      <h2 class="section-title">Your competitors have data teams. You have me.</h2>
+  <section id="about"><div class="container about-grid">
+    <div class="about-text">
+      <h2>How I work</h2>
+      <p>Every project here started the same way: noticing friction that shouldn't exist. Not "what would be cool to build" but "why does this still suck?"</p>
+      <p>Fifteen years in measurement and analytics taught me to focus on outcomes, not outputs. A system isn't done when it's built. It's done when it changes behavior, so everything here gets iterated based on actual usage.</p>
+      <p>I'm based in Bronxville, NY.</p>
     </div>
-    <div class="wwm-grid">
-      <div>
-        <div class="wwm-copy">
-          <p>I spent 15 years in the most data-intensive corner of marketing — programmatic advertising at companies like The Trade Desk and WPP's GroupM. The analytics and AI tools those organizations use daily? Most local businesses have never had access to them.</p>
-          <p>I built the systems on this page for my own family and home. Every one of them runs in production, daily. That same approach — find the real problem, build the right solution, measure what actually changes — is what I bring to local businesses.</p>
-          <p>I start with SEO because it's where I find the most untapped opportunity. But the goal is always the same: give you an unfair advantage over competitors who are still guessing.</p>
-        </div>
-        <div class="wwm-photo">
-          <div class="wwm-photo-frame">
-            <img src="/images/max-jaffe.jpg" alt="Max Jaffe" onerror="this.parentElement.style.display='none';">
-          </div>
-          <div class="wwm-photo-name">Max Jaffe</div>
-          <div class="wwm-photo-role">Founder, Jaffelytics</div>
-        </div>
-      </div>
-      <div class="wwm-services">
-        <h3>What I can help with</h3>
-        <div class="service-item">
-          <span class="service-icon">&#128269;</span>
-          <div class="service-text"><h4>SEO & Search Visibility</h4><p>Full 13-dimension audit with health scoring and action plan</p></div>
-        </div>
-        <div class="service-item">
-          <span class="service-icon">&#129302;</span>
-          <div class="service-text"><h4>AI Search Visibility (GEO)</h4><p>Is ChatGPT, Perplexity, or Google AI recommending your business?</p></div>
-        </div>
-        <div class="service-item">
-          <span class="service-icon">&#128202;</span>
-          <div class="service-text"><h4>Competitive Intelligence</h4><p>See exactly where competitors outrank you and why</p></div>
-        </div>
-        <div class="service-item">
-          <span class="service-icon">&#128200;</span>
-          <div class="service-text"><h4>Analytics & Reporting Dashboards</h4><p>Data that tells you what to do, not just what happened</p></div>
-        </div>
-        <div class="service-item">
-          <span class="service-icon">&#9881;&#65039;</span>
-          <div class="service-text"><h4>Automation & Workflow Solutions</h4><p>Eliminate the manual work that's eating your team's time</p></div>
-        </div>
-        <div class="service-item">
-          <span class="service-icon">&#127919;</span>
-          <div class="service-text"><h4>Custom Data Projects</h4><p>If you have a data problem, I probably have a solution</p></div>
-        </div>
-        <div class="wwm-cta">
-          <a href="https://jaffelytics.com/#cta" target="_blank" rel="noopener noreferrer" class="btn-primary">Request a Free SEO Audit →</a>
-          <p class="wwm-cta-secondary">Or reach out directly → <a href="mailto:maxbjaffe@gmail.com">maxbjaffe@gmail.com</a></p>
-        </div>
-      </div>
-    </div>
+    <ul class="skills">
+      <li><h4>Programmatic leadership</h4><p>Building practices and teams, revenue targets, platform and vendor evaluation</p></li>
+      <li><h4>AI integration</h4><p>Claude API, prompt engineering, tool use, multi-model and agentic workflows</p></li>
+      <li><h4>Platform integration</h4><p>Gmail, Todoist, Notion and Twilio APIs, shared data layers, systems that talk to each other</p></li>
+      <li><h4>Full-stack development</h4><p>Next.js, Python, Supabase, Vercel, API and database design</p></li>
+    </ul>
   </div></section>
 
-  <section class="projects" id="projects"><div class="container">
-    <div class="section-header"><div class="section-label">Friction → Solution → Outcome</div><h2 class="section-title">What I've Built — Starting With My Own Problems</h2><p class="section-intro">Every system below started as friction in my own life. I built the solution, used it daily, and iterated based on real usage — not assumptions. That's the same approach I bring to client work. The problems just change.</p></div>
-
-    <!-- SDF Studio -->
-    <article class="project">
-      <div class="project-header" onclick="toggleProject(this)">
-        <div class="project-meta"><span class="project-category">Programmatic Automation</span><h3 class="project-title">SDF Studio</h3><p class="project-tagline">Media plan in, DV360 Structured Data Files out. Checked, diffed against live, and only the changes exported.</p></div>
-        <span class="project-badge">Try the Demo</span>
-        <div class="project-toggle"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg></div>
-      </div>
-      <div class="project-content"><div class="case-study">
-        <div class="case-block"><div class="case-label">The Friction</div><p>Turning a media plan into DV360 campaigns means hand-building insertion orders, line items and ad groups, then hoping nothing drifted from the plan. Every manual step is a chance for a wrong budget, flight date or frequency cap to go live.</p></div>
-        <div class="case-block"><div class="case-label">The Insight</div><p>The plan already holds almost everything the platform needs. If the build comes straight from the plan, and gets checked against what is live before upload, setup becomes a review instead of a rebuild.</p></div>
-        <div class="case-block"><div class="case-label">The Solution</div><ul><li><strong>Plan to SDF:</strong> upload a media plan and get DV360 SDF v11 files for display, YouTube and CTV</li><li><strong>Ingest what's live:</strong> load existing DV360 exports and pair them with the plan</li><li><strong>Pre-export checks:</strong> budgets, pacing, flights and frequency validated before anything ships</li><li><strong>Diff and export changes only:</strong> see what will change and upload just that</li><li><strong>Private by design:</strong> runs entirely in the browser; plans never leave your machine</li></ul></div>
-        <div class="case-block"><div class="case-label">The Outcome</div><p>A rebuilt, public version of SDF Builder, an internal tool that cut YouTube campaign setup from 2 hours to 20 minutes. Campaign setup goes from manual build to plan, check, export.</p></div>
-        <div class="case-block full-width" style="display: flex; align-items: center; justify-content: center;">
-          <a href="/sdf-studio" class="btn-primary" style="margin: 0;">Open the SDF Studio Demo →</a>
-        </div>
-        <div class="case-block full-width"><div class="case-label">Tech Stack</div><div class="tech-stack"><span class="tech-tag">JavaScript</span><span class="tech-tag">DV360 SDF v11</span><span class="tech-tag">Client-side Processing</span><span class="tech-tag">Vercel</span></div></div>
-      </div></div>
-    </article>
-
-    <!-- Jaffelytics -->
-    <article class="project">
-      <div class="project-header" onclick="toggleProject(this)">
-        <div class="project-meta"><span class="project-category">Live Platform</span><h3 class="project-title">Jaffelytics</h3><p class="project-tagline">SEO audits, health scores, and AI search visibility for local businesses</p></div>
-        <span class="project-badge">Active Client Work</span>
-        <div class="project-toggle"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg></div>
-      </div>
-      <div class="project-content"><div class="case-study">
-        <div class="case-block"><div class="case-label">The Friction</div><p>Local businesses in Westchester and Connecticut are competing against national chains and regional players who have entire analytics and SEO teams. Most SMBs get a generic checklist from a junior freelancer — if they get anything at all.</p></div>
-        <div class="case-block"><div class="case-label">The Insight</div><p>The same data infrastructure that major advertisers use to dominate search can be made accessible, automated, and actionable for a dental practice or a boutique law firm. You don't need a team. You need the right tools and someone who knows how to use them.</p></div>
-        <div class="case-block full-width"><div class="case-label">The Solution</div><ul><li>13-dimension live SEO audit running in under 30 seconds</li><li>Weighted health scores (0-100) with historical trend tracking</li><li>AI search visibility scoring — measuring GEO performance before most businesses know what GEO is</li><li>Co-branded PDF reports built for non-technical business owners</li><li>Automated competitive gap analysis</li><li>Direct outreach to local businesses across Westchester & CT</li></ul></div>
-        <div class="case-block full-width"><div class="case-label">The Outcome</div><p>A platform built to turn a one-time audit into an ongoing growth conversation. The goal isn't to sell a report — it's to become the data partner that local businesses didn't know they needed.</p></div>
-        <div class="case-block full-width" style="display: flex; align-items: center; justify-content: center;">
-          <a href="https://jaffelytics.com" target="_blank" rel="noopener noreferrer" class="btn-primary" style="margin: 0;">Visit Jaffelytics.com →</a>
-        </div>
-        <div class="case-block full-width"><div class="case-label">Tech Stack</div><div class="tech-stack"><span class="tech-tag">Next.js</span><span class="tech-tag">Supabase</span><span class="tech-tag">Claude API</span><span class="tech-tag">Vercel</span><span class="tech-tag">PageSpeed API</span><span class="tech-tag">Google Search Console</span><span class="tech-tag">SEMrush</span><span class="tech-tag">PDF Generation</span></div></div>
-      </div></div>
-    </article>
-
-    <!-- Jaffe HQ -->
-    <article class="project">
-      <div class="project-header" onclick="toggleProject(this)">
-        <div class="project-meta"><span class="project-category">Platform Consolidation</span><h3 class="project-title">Jaffe HQ &amp; Sage</h3><p class="project-tagline">One family platform with one assistant, replacing five separate apps</p></div>
-        <div class="project-toggle"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg></div>
-      </div>
-      <div class="project-content"><div class="case-study">
-        <img loading="lazy" decoding="async" src="images/Family Hub.webp" class="project-hero" onclick="openLightbox(this.src, 'Jaffe HQ', 'One platform, one assistant')" alt="Jaffe HQ illustration">
-        <div class="case-block"><div class="case-label">The Friction</div><p>I had built five useful apps: a productivity hub, a family data layer, a morning briefing, an email triage tool and a profile database. Five apps meant five places to check, and the family wasn't going to learn five tools.</p></div>
-        <div class="case-block"><div class="case-label">The Insight</div><p>The value was never the separate screens. It was the shared data underneath. One platform with one assistant you can just ask beats a suite of dashboards.</p></div>
-        <div class="case-block"><div class="case-label">The Solution</div><ul><li><strong>Sage:</strong> a voice and chat layer over everything, so you ask instead of dig</li><li><strong>School and family email:</strong> pulled into dated tasks, deadlines and study reminders automatically</li><li><strong>Kids' kiosk:</strong> each kid's day at a glance on a shared screen</li><li><strong>Generated content:</strong> nightly illustrated bedtime stories and a personal daily newspaper</li><li><strong>Synced tools:</strong> Todoist and Google Calendar stay the source of truth</li></ul></div>
-        <div class="case-block"><div class="case-label">The Outcome</div><p>Five codebases became one, with one database and one assistant. New features now plug into existing data instead of starting from scratch.</p></div>
-        <div class="case-block full-width"><div class="case-label">Tech Stack</div><div class="tech-stack"><span class="tech-tag">Next.js</span><span class="tech-tag">Supabase</span><span class="tech-tag">Claude API</span><span class="tech-tag">Gemini</span><span class="tech-tag">Gmail API</span><span class="tech-tag">Google Calendar</span><span class="tech-tag">Todoist API</span><span class="tech-tag">Vercel</span></div></div>
-      </div></div>
-    </article>
-
-    <!-- GiftStash -->
-    <article class="project">
-      <div class="project-header" onclick="toggleProject(this)">
-        <div class="project-meta"><span class="project-category">Zero-Friction Capture</span><h3 class="project-title">GiftStash</h3><p class="project-tagline">Text a gift idea. It's saved, parsed, and organized automatically.</p></div>
-        <div class="project-toggle"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg></div>
-      </div>
-      <div class="project-content"><div class="case-study">
-        <img loading="lazy" decoding="async" src="images/GiftStash.webp" class="project-hero" onclick="openLightbox(this.src, 'GiftStash', 'Zero-Friction Gift Capture')" alt="GiftStash visualization">
-        <div class="case-block"><div class="case-label">The Friction</div><p>Gift ideas strike at random—overhearing "I've been wanting that book," spotting something perfect while browsing. By the time birthdays arrive, those ideas are gone. Every gift app requires opening, logging in, navigating. That friction kills capture.</p></div>
-        <div class="case-block"><div class="case-label">The Insight</div><p>The fastest input device is already in your hand. Texting is instant, universal, and requires zero context switching. If capturing a gift idea took the same effort as texting a friend, you'd never lose another one.</p></div>
-        <div class="case-block"><div class="case-label">The Solution</div><ul><li><strong>SMS-first capture:</strong> Text "mom would love those blue earrings from Nordstrom" → Claude parses recipient, item, and source automatically</li><li><strong>Multi-channel access:</strong> PWA for browsing lists, Chrome extension for one-click web capture</li><li><strong>A2P 10DLC compliance</strong> for carrier-grade SMS delivery</li><li><strong>AI-generated avatars</strong> make family profiles feel personal and fun</li></ul></div>
-        <div class="case-block"><div class="case-label">The Outcome</div><p>50+ gift ideas captured that would have been lost. Family actively uses it for birthdays and holidays. The insight: meeting users where they already are (SMS) beats building a better app.</p></div>
-        <div class="case-block full-width">
-          <div class="case-label">AI-Generated Assets</div>
-          <p style="color: var(--text-secondary); font-size: 0.9rem; margin-bottom: 0.75rem;">Custom avatars and illustrations created with Gemini for user profiles and marketing.</p>
-          <div class="project-images">
-            <img loading="lazy" decoding="async" src="images/avatars/Young mom with messy bun, coffee-fueled determination, real smile.webp" class="project-thumb" onclick="openLightbox(this.src, 'Young Mom Avatar', 'GiftStash · Gemini')" alt="Avatar">
-            <img loading="lazy" decoding="async" src="images/avatars/Dad with shaved head, full sleeve tattoo peeking out, warm smile.webp" class="project-thumb" onclick="openLightbox(this.src, 'Dad Avatar', 'GiftStash · Gemini')" alt="Avatar">
-            <img loading="lazy" decoding="async" src="images/avatars/Little girl with poofy ponytails, sparkly barrettes, pure joy.webp" class="project-thumb" onclick="openLightbox(this.src, 'Little Girl Avatar', 'GiftStash · Gemini')" alt="Avatar">
-            <img loading="lazy" decoding="async" src="images/avatars/Grandpa with thick white mustache, flannel shirt vibes, twinkle in eye.webp" class="project-thumb" onclick="openLightbox(this.src, 'Grandpa Avatar', 'GiftStash · Gemini')" alt="Avatar">
-            <img loading="lazy" decoding="async" src="images/giftstash/GS_Sharing_Familyoncouch.webp" class="project-thumb" onclick="openLightbox(this.src, 'Family Sharing Feature', 'GiftStash · Gemini')" alt="Illustration">
-          </div>
-        </div>
-        <div class="case-block full-width"><div class="case-label">Tech Stack</div><div class="tech-stack"><span class="tech-tag">Twilio SMS</span><span class="tech-tag">Claude API</span><span class="tech-tag">Supabase</span><span class="tech-tag">Next.js</span><span class="tech-tag">PWA</span><span class="tech-tag">Chrome Extension</span><span class="tech-tag">Gemini</span></div></div>
-      </div></div>
-    </article>
-
-    <!-- Study Buddy -->
-    <article class="project">
-      <div class="project-header" onclick="toggleProject(this)">
-        <div class="project-meta"><span class="project-category">AI Adaptation</span><h3 class="project-title">Study Buddy</h3><p class="project-tagline">Flashcards that adapt to how each kid actually learns</p></div>
-        <div class="project-toggle"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg></div>
-      </div>
-      <div class="project-content"><div class="case-study">
-        <img loading="lazy" decoding="async" src="images/Study Buddy.webp" class="project-hero" onclick="openLightbox(this.src, 'Study Buddy', 'AI-Adaptive Learning')" alt="Study Buddy visualization">
-        <div class="case-block"><div class="case-label">The Friction</div><p>Traditional flashcard apps are static, boring, and one-size-fits-all. Kids lose interest quickly. Parents spend time creating cards that don't adapt to what the child actually knows. And when a kid gets stuck, the app can't explain—just repeat.</p></div>
-        <div class="case-block"><div class="case-label">The Insight</div><p>Learning is personal. The same concept needs different explanations for different kids. And engagement matters as much as content—a bored kid isn't learning. AI can adapt both the difficulty and the encouragement in real-time.</p></div>
-        <div class="case-block"><div class="case-label">The Solution</div><ul><li><strong>AI-generated content:</strong> Create flashcards from any topic, age-appropriate automatically</li><li><strong>Adaptive difficulty:</strong> Performance tracking adjusts what comes next</li><li><strong>Encouraging feedback:</strong> Claude provides kid-friendly explanations when wrong</li><li><strong>Voice input:</strong> Younger kids can speak answers instead of typing</li><li><strong>Character mascot:</strong> CottleCub (25+ expressions) keeps it fun and engaging</li></ul></div>
-        <div class="case-block"><div class="case-label">The Outcome</div><p>Used weekly for spelling, math facts, and science vocabulary. Kids actually ask to use it. The AI encouragement and adaptive difficulty transformed study time from a chore into something they engage with.</p></div>
-        <div class="case-block full-width">
-          <div class="case-label">AI-Generated Mascot: CottleCub</div>
-          <p style="color: var(--text-secondary); font-size: 0.9rem; margin-bottom: 0.75rem;">Created a friendly bear mascot with 25+ expressions for different subjects, moods, and break activities.</p>
-          <div class="project-images">
-            <img loading="lazy" decoding="async" src="images/studybuddy/CottleCub_Welcome.webp" class="project-thumb" onclick="openLightbox(this.src, 'CottleCub Welcome', 'Study Buddy · Gemini')" alt="CottleCub">
-            <img loading="lazy" decoding="async" src="images/studybuddy/CottleCub_Thinking.webp" class="project-thumb" onclick="openLightbox(this.src, 'CottleCub Thinking', 'Study Buddy · Gemini')" alt="CottleCub">
-            <img loading="lazy" decoding="async" src="images/studybuddy/CottleCub_Math.webp" class="project-thumb" onclick="openLightbox(this.src, 'CottleCub Math', 'Study Buddy · Gemini')" alt="CottleCub">
-            <img loading="lazy" decoding="async" src="images/studybuddy/CottleCub_Science.webp" class="project-thumb" onclick="openLightbox(this.src, 'CottleCub Science', 'Study Buddy · Gemini')" alt="CottleCub">
-            <img loading="lazy" decoding="async" src="images/studybuddy/CottleCub_Dance_Break.webp" class="project-thumb" onclick="openLightbox(this.src, 'CottleCub Dance Break', 'Study Buddy · Gemini')" alt="CottleCub">
-            <img loading="lazy" decoding="async" src="images/studybuddy/CottleCub_You_Did_It.webp" class="project-thumb" onclick="openLightbox(this.src, 'CottleCub Celebration', 'Study Buddy · Gemini')" alt="CottleCub">
-          </div>
-        </div>
-        <div class="case-block full-width"><div class="case-label">Tech Stack</div><div class="tech-stack"><span class="tech-tag">Claude API</span><span class="tech-tag">Next.js</span><span class="tech-tag">Supabase</span><span class="tech-tag">Web Speech API</span><span class="tech-tag">Gemini</span><span class="tech-tag">Vercel</span></div></div>
-      </div></div>
-    </article>
-
-    <!-- School District Dashboard -->
-    <article class="project">
-      <div class="project-header" onclick="toggleProject(this)">
-        <div class="project-meta"><span class="project-category">Data Aggregation</span><h3 class="project-title">School District Dashboard</h3><p class="project-tagline">Three kids, multiple schools, one unified view</p></div>
-        <div class="project-toggle"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg></div>
-      </div>
-      <div class="project-content"><div class="case-study">
-        <img loading="lazy" decoding="async" src="images/School District Dash.webp" class="project-hero" onclick="openLightbox(this.src, 'School District Dashboard', 'Data Aggregation')" alt="School Dashboard visualization">
-        <div class="case-block"><div class="case-label">The Friction</div><p>Three kids across multiple schools means information comes from a dozen sources: school emails, parent apps, websites, paper handouts, text chains. Critical dates get missed because there's no single place to see what's coming.</p></div>
-        <div class="case-block"><div class="case-label">The Insight</div><p>Schools won't consolidate their communication—that's not happening. But we can aggregate on our end. Pull from every source, normalize the data, and present it in a way that answers the only question that matters: "What do I need to know about today?"</p></div>
-        <div class="case-block"><div class="case-label">The Solution</div><ul><li><strong>Email parsing:</strong> Extract events and deadlines from school newsletters</li><li><strong>Calendar aggregation:</strong> Multiple school platforms synced to one source</li><li><strong>Child-specific views:</strong> Filter by kid for quick daily reference</li><li><strong>DAKboard integration:</strong> Ambient display in kitchen shows today's schedule</li></ul></div>
-        <div class="case-block"><div class="case-label">The Outcome</div><p>Single source of truth for school logistics. "I didn't know about that" moments dramatically reduced. The calendar sync now feeds Jaffe HQ, so every other tool sees the same school calendar. <strong>Data flows downstream.</strong></p></div>
-        <div class="case-block full-width"><div class="case-label">Tech Stack</div><div class="tech-stack"><span class="tech-tag">Python</span><span class="tech-tag">Gmail API</span><span class="tech-tag">iCal</span><span class="tech-tag">Supabase</span><span class="tech-tag">DAKboard</span></div></div>
-      </div></div>
-    </article>
-  </div></section>
-
-  <!-- AI Art Gallery -->
-  <section class="gallery" id="gallery"><div class="container">
-    <div class="section-header">
-      <div class="section-label">AI-Generated Art</div>
-      <h2 class="section-title">The Visual Layer</h2>
-      <p style="color: var(--text-secondary); margin-top: 1rem; max-width: 600px;">Every project needs a visual identity. These assets were created with Gemini to bring personality to apps, marketing materials, and user interfaces.</p>
+  <footer id="contact"><div class="container">
+    <h2>Hiring for programmatic, ad tech or AI automation? Let's talk.</h2>
+    <div class="actions">
+      <a href="mailto:maxbjaffe@gmail.com" class="btn">Email me</a>
+      <a href="https://www.linkedin.com/in/maxjaffe" target="_blank" rel="noopener noreferrer" class="btn btn-quiet">LinkedIn</a>
+      <a href="/resume.pdf" target="_blank" rel="noopener" class="text-link">Resume (PDF)</a>
     </div>
-    
-    <div class="gallery-filters">
-      <button class="filter-btn active" onclick="filterGallery('all')">All</button>
-      <button class="filter-btn" onclick="filterGallery('avatars')">Avatars</button>
-      <button class="filter-btn" onclick="filterGallery('studybuddy')">Study Buddy</button>
-      <button class="filter-btn" onclick="filterGallery('giftstash')">GiftStash</button>
-      <button class="filter-btn" onclick="filterGallery('roblox')">Roblox</button>
-    </div>
-
-    <!-- Avatar Showcase -->
-    <div class="avatar-showcase" data-category="avatars">
-      <div class="avatar-item" onclick="openLightbox('images/avatars/Young mom with messy bun, coffee-fueled determination, real smile.webp', 'Young Mom', 'GiftStash Avatars · Gemini')"><img loading="lazy" decoding="async" src="images/avatars/Young mom with messy bun, coffee-fueled determination, real smile.webp" alt="Avatar"></div>
-      <div class="avatar-item" onclick="openLightbox('images/avatars/Dad with shaved head, full sleeve tattoo peeking out, warm smile.webp', 'Tattooed Dad', 'GiftStash Avatars · Gemini')"><img loading="lazy" decoding="async" src="images/avatars/Dad with shaved head, full sleeve tattoo peeking out, warm smile.webp" alt="Avatar"></div>
-      <div class="avatar-item" onclick="openLightbox('images/avatars/Little girl with poofy ponytails, sparkly barrettes, pure joy.webp', 'Little Girl', 'GiftStash Avatars · Gemini')"><img loading="lazy" decoding="async" src="images/avatars/Little girl with poofy ponytails, sparkly barrettes, pure joy.webp" alt="Avatar"></div>
-      <div class="avatar-item" onclick="openLightbox('images/avatars/Little boy with superhero obsession showing, cape implied, heroic pose.webp', 'Superhero Boy', 'GiftStash Avatars · Gemini')"><img loading="lazy" decoding="async" src="images/avatars/Little boy with superhero obsession showing, cape implied, heroic pose.webp" alt="Avatar"></div>
-      <div class="avatar-item" onclick="openLightbox('images/avatars/Teenage girl with braces, excitement bursting through.webp', 'Teen Girl', 'GiftStash Avatars · Gemini')"><img loading="lazy" decoding="async" src="images/avatars/Teenage girl with braces, excitement bursting through.webp" alt="Avatar"></div>
-      <div class="avatar-item" onclick="openLightbox('images/avatars/Skater kid with backwards cap, scraped knee energy, stoked expression.webp', 'Skater Kid', 'GiftStash Avatars · Gemini')"><img loading="lazy" decoding="async" src="images/avatars/Skater kid with backwards cap, scraped knee energy, stoked expression.webp" alt="Avatar"></div>
-      <div class="avatar-item" onclick="openLightbox('images/avatars/Professional woman with locs pulled up, elegant confidence.webp', 'Professional Woman', 'GiftStash Avatars · Gemini')"><img loading="lazy" decoding="async" src="images/avatars/Professional woman with locs pulled up, elegant confidence.webp" alt="Avatar"></div>
-      <div class="avatar-item" onclick="openLightbox('images/avatars/Hipster guy with round tortoise glasses, neat beard, beanie.webp', 'Hipster Guy', 'GiftStash Avatars · Gemini')"><img loading="lazy" decoding="async" src="images/avatars/Hipster guy with round tortoise glasses, neat beard, beanie.webp" alt="Avatar"></div>
-      <div class="avatar-item" onclick="openLightbox('images/avatars/Grandpa with thick white mustache, flannel shirt vibes, twinkle in eye.webp', 'Grandpa', 'GiftStash Avatars · Gemini')"><img loading="lazy" decoding="async" src="images/avatars/Grandpa with thick white mustache, flannel shirt vibes, twinkle in eye.webp" alt="Avatar"></div>
-      <div class="avatar-item" onclick="openLightbox('images/avatars/Auntie with big personality, bold jewelry, knowing look.webp', 'Auntie', 'GiftStash Avatars · Gemini')"><img loading="lazy" decoding="async" src="images/avatars/Auntie with big personality, bold jewelry, knowing look.webp" alt="Avatar"></div>
-      <div class="avatar-item" onclick="openLightbox('images/avatars/Tech bro with airpods implied, hoodie, optimistic smirk.webp', 'Tech Bro', 'GiftStash Avatars · Gemini')"><img loading="lazy" decoding="async" src="images/avatars/Tech bro with airpods implied, hoodie, optimistic smirk.webp" alt="Avatar"></div>
-      <div class="avatar-item" onclick="openLightbox('images/avatars/Young woman with box braids, nose stud, infectious energy.webp', 'Young Woman', 'GiftStash Avatars · Gemini')"><img loading="lazy" decoding="async" src="images/avatars/Young woman with box braids, nose stud, infectious energy.webp" alt="Avatar"></div>
-    </div>
-
-    <!-- Main Gallery Grid -->
-    <div class="gallery-grid">
-      <!-- Study Buddy -->
-      <div class="gallery-item" data-category="studybuddy" onclick="openLightbox('images/studybuddy/CottleCub_Welcome.webp', 'CottleCub Welcome', 'Study Buddy · Gemini')">
-        <img loading="lazy" decoding="async" src="images/studybuddy/CottleCub_Welcome.webp" alt="CottleCub Welcome">
-        <div class="gallery-item-overlay"><div class="gallery-item-title">CottleCub Welcome</div><div class="gallery-item-meta">Study Buddy · Gemini</div></div>
-      </div>
-      <div class="gallery-item" data-category="studybuddy" onclick="openLightbox('images/studybuddy/CottleCub_Thinking.webp', 'CottleCub Thinking', 'Study Buddy · Gemini')">
-        <img loading="lazy" decoding="async" src="images/studybuddy/CottleCub_Thinking.webp" alt="CottleCub Thinking">
-        <div class="gallery-item-overlay"><div class="gallery-item-title">CottleCub Thinking</div><div class="gallery-item-meta">Study Buddy · Gemini</div></div>
-      </div>
-      <div class="gallery-item" data-category="studybuddy" onclick="openLightbox('images/studybuddy/CottleCub_Math.webp', 'CottleCub Math', 'Study Buddy · Gemini')">
-        <img loading="lazy" decoding="async" src="images/studybuddy/CottleCub_Math.webp" alt="CottleCub Math">
-        <div class="gallery-item-overlay"><div class="gallery-item-title">CottleCub Math</div><div class="gallery-item-meta">Study Buddy · Gemini</div></div>
-      </div>
-      <div class="gallery-item" data-category="studybuddy" onclick="openLightbox('images/studybuddy/CottleCub_Science.webp', 'CottleCub Science', 'Study Buddy · Gemini')">
-        <img loading="lazy" decoding="async" src="images/studybuddy/CottleCub_Science.webp" alt="CottleCub Science">
-        <div class="gallery-item-overlay"><div class="gallery-item-title">CottleCub Science</div><div class="gallery-item-meta">Study Buddy · Gemini</div></div>
-      </div>
-      <div class="gallery-item" data-category="studybuddy" onclick="openLightbox('images/studybuddy/CottleCub_Reading.webp', 'CottleCub Reading', 'Study Buddy · Gemini')">
-        <img loading="lazy" decoding="async" src="images/studybuddy/CottleCub_Reading.webp" alt="CottleCub Reading">
-        <div class="gallery-item-overlay"><div class="gallery-item-title">CottleCub Reading</div><div class="gallery-item-meta">Study Buddy · Gemini</div></div>
-      </div>
-      <div class="gallery-item" data-category="studybuddy" onclick="openLightbox('images/studybuddy/CottleCub_Dance_Break.webp', 'CottleCub Dance Break', 'Study Buddy · Gemini')">
-        <img loading="lazy" decoding="async" src="images/studybuddy/CottleCub_Dance_Break.webp" alt="CottleCub Dance Break">
-        <div class="gallery-item-overlay"><div class="gallery-item-title">CottleCub Dance Break</div><div class="gallery-item-meta">Study Buddy · Gemini</div></div>
-      </div>
-      <div class="gallery-item" data-category="studybuddy" onclick="openLightbox('images/studybuddy/CottleCub_Great_Streak.webp', 'CottleCub Great Streak', 'Study Buddy · Gemini')">
-        <img loading="lazy" decoding="async" src="images/studybuddy/CottleCub_Great_Streak.webp" alt="CottleCub Great Streak">
-        <div class="gallery-item-overlay"><div class="gallery-item-title">CottleCub Great Streak</div><div class="gallery-item-meta">Study Buddy · Gemini</div></div>
-      </div>
-      <div class="gallery-item" data-category="studybuddy" onclick="openLightbox('images/studybuddy/CottleCub_You_Did_It.webp', 'CottleCub Celebration', 'Study Buddy · Gemini')">
-        <img loading="lazy" decoding="async" src="images/studybuddy/CottleCub_You_Did_It.webp" alt="CottleCub Celebration">
-        <div class="gallery-item-overlay"><div class="gallery-item-title">CottleCub Celebration</div><div class="gallery-item-meta">Study Buddy · Gemini</div></div>
-      </div>
-      
-      <!-- GiftStash -->
-      <div class="gallery-item" data-category="giftstash" onclick="openLightbox('images/giftstash/GiftStashLogoMain.webp', 'GiftStash Logo', 'GiftStash · Gemini')">
-        <img loading="lazy" decoding="async" src="images/giftstash/GiftStashLogoMain.webp" alt="GiftStash Logo">
-        <div class="gallery-item-overlay"><div class="gallery-item-title">GiftStash Logo</div><div class="gallery-item-meta">GiftStash · Gemini</div></div>
-      </div>
-      <div class="gallery-item" data-category="giftstash" onclick="openLightbox('images/giftstash/GS_Sharing_Familyoncouch.webp', 'Family Sharing', 'GiftStash · Gemini')">
-        <img loading="lazy" decoding="async" src="images/giftstash/GS_Sharing_Familyoncouch.webp" alt="Family on couch">
-        <div class="gallery-item-overlay"><div class="gallery-item-title">Family Sharing</div><div class="gallery-item-meta">GiftStash · Gemini</div></div>
-      </div>
-      <div class="gallery-item" data-category="giftstash" onclick="openLightbox('images/giftstash/ditl-chaos-to-calm.webp', 'Chaos to Calm', 'GiftStash · Gemini')">
-        <img loading="lazy" decoding="async" src="images/giftstash/ditl-chaos-to-calm.webp" alt="Day in the life">
-        <div class="gallery-item-overlay"><div class="gallery-item-title">Chaos to Calm</div><div class="gallery-item-meta">GiftStash · Gemini</div></div>
-      </div>
-      <div class="gallery-item" data-category="giftstash" onclick="openLightbox('images/giftstash/ditl-mias-stash.webp', 'Mias Stash', 'GiftStash · Gemini')">
-        <img loading="lazy" decoding="async" src="images/giftstash/ditl-mias-stash.webp" alt="Mias stash">
-        <div class="gallery-item-overlay"><div class="gallery-item-title">Mia's Gift Stash</div><div class="gallery-item-meta">GiftStash · Gemini</div></div>
-      </div>
-      
-      <!-- Roblox -->
-      <div class="gallery-item" data-category="roblox" onclick="openLightbox('images/roblox/RobloxCottle_Victory.webp', 'Victory Screen', 'Roblox School Adventures · Gemini')">
-        <img loading="lazy" decoding="async" src="images/roblox/RobloxCottle_Victory.webp" alt="Victory">
-        <div class="gallery-item-overlay"><div class="gallery-item-title">Victory Screen</div><div class="gallery-item-meta">Roblox · Gemini</div></div>
-      </div>
-      <div class="gallery-item" data-category="roblox" onclick="openLightbox('images/roblox/RobloxCottle_PlayNow.webp', 'Play Now', 'Roblox School Adventures · Gemini')">
-        <img loading="lazy" decoding="async" src="images/roblox/RobloxCottle_PlayNow.webp" alt="Play Now">
-        <div class="gallery-item-overlay"><div class="gallery-item-title">Play Now</div><div class="gallery-item-meta">Roblox · Gemini</div></div>
-      </div>
-    </div>
-  </div></section>
-
-  <section class="about" id="about"><div class="container"><div class="about-grid">
-    <div>
-      <div class="about-label">About</div>
-      <div class="about-header-with-photo">
-        <div class="about-photo">
-          <img src="/images/max-jaffe.jpg" alt="Max Jaffe" onerror="this.parentElement.style.display='none';">
-        </div>
-        <h2>The approach matters</h2>
-      </div>
-      <div class="about-text">
-        <p>Every project above started the same way: noticing friction that shouldn't exist. Not "what would be cool to build" but "why does this still suck?"</p>
-        <p>My 15 years in measurement and analytics taught me to focus on outcomes, not outputs. A system isn't done when it's built—it's done when it changes behavior. Every project here gets iterated based on actual usage.</p>
-        <p>The pattern that emerged: <strong>platforms work better together than alone.</strong> Five separate apps eventually became one platform, Jaffe HQ, with one shared database and one assistant. Building modular and API-first means each new tool makes the others more valuable.</p>
-        <p>I'm based in Bronxville, NY. Outside of client work, I spend a lot of time thinking about the gap between the data tools that large organizations take for granted and what local businesses actually have access to. Jaffelytics is my attempt to close that gap — starting with search visibility, expanding into whatever problem matters most to the business in front of me.</p>
-      </div>
-    </div>
-    <div>
-      <ul class="expertise-list">
-        <li class="expertise-item">
-          <div class="expertise-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"></path><line x1="12" y1="17" x2="12.01" y2="17"></line></svg></div>
-          <div class="expertise-content"><h4>Problem Identification</h4><p>Finding the friction that matters, understanding why it persists, defining what "solved" looks like</p></div>
-        </li>
-        <li class="expertise-item">
-          <div class="expertise-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2L2 7l10 5 10-5-10-5z"></path><path d="M2 17l10 5 10-5"></path><path d="M2 12l10 5 10-5"></path></svg></div>
-          <div class="expertise-content"><h4>AI Integration</h4><p>Claude API, prompt engineering, tool use, multi-model architectures, agentic loops</p></div>
-        </li>
-        <li class="expertise-item">
-          <div class="expertise-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="16 18 22 12 16 6"></polyline><polyline points="8 6 2 12 8 18"></polyline></svg></div>
-          <div class="expertise-content"><h4>Platform Integration</h4><p>Connecting APIs (Gmail, Todoist, Notion, Twilio), shared data layers, systems that talk to each other</p></div>
-        </li>
-        <li class="expertise-item">
-          <div class="expertise-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"></path></svg></div>
-          <div class="expertise-content"><h4>Full-Stack Development</h4><p>Next.js, Python, Supabase, Vercel, API design, database architecture</p></div>
-        </li>
-        <li class="expertise-item">
-          <div class="expertise-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 20h9"></path><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"></path></svg></div>
-          <div class="expertise-content"><h4>Outcome-Driven Iteration</h4><p>Shipping fast, measuring usage, iterating based on what actually happens, not assumptions</p></div>
-        </li>
-      </ul>
-    </div>
-  </div></div></section>
-
-  <footer id="contact"><div class="container"><div class="footer-content">
-    <p class="contact-intro">Have a data problem or want to see what a Jaffelytics audit looks like for your business? Let's talk.</p>
-    <div class="contact-links">
-      <a href="mailto:maxbjaffe@gmail.com">Email</a>
-      <a href="https://jaffelytics.com/#cta" target="_blank" rel="noopener noreferrer">Request a Free Audit at Jaffelytics →</a>
-    </div>
-    <p class="footer-note">Problems identified. Solutions shipped. Outcomes measured.</p>
-    <p class="footer-note">Serving Westchester & Connecticut through <a href="https://jaffelytics.com" target="_blank" rel="noopener noreferrer" style="color: var(--accent); text-decoration: none;">Jaffelytics.com →</a></p>
-  </div></div></footer>
-
-  <!-- Lightbox -->
-  <div class="lightbox" id="lightbox" onclick="closeLightbox()">
-    <div class="lightbox-content" onclick="event.stopPropagation()">
-      <button class="lightbox-close" onclick="closeLightbox()">×</button>
-      <img id="lightbox-img" src="" alt="">
-      <div class="lightbox-info">
-        <div class="lightbox-title" id="lightbox-title"></div>
-        <div class="lightbox-meta" id="lightbox-meta"></div>
-      </div>
-    </div>
-  </div>
+    <p class="footer-note">maxbjaffe@gmail.com · Local business looking for SEO or AI search help? That's <a href="https://jaffelytics.com" target="_blank" rel="noopener noreferrer">Jaffelytics</a>.</p>
+  </div></footer>
 
   <script>
     function toggleNav(btn) {
@@ -618,60 +276,6 @@
       const nav = document.querySelector('nav');
       if (nav.classList.contains('open')) toggleNav(nav.querySelector('.nav-toggle'));
     }));
-
-    function toggleProject(header) { 
-      const project = header.closest('.project'); 
-      project.classList.toggle('expanded'); 
-    }
-    
-    function openLightbox(src, title, meta) {
-      document.getElementById('lightbox-img').src = src;
-      document.getElementById('lightbox-title').textContent = title;
-      document.getElementById('lightbox-meta').textContent = meta;
-      document.getElementById('lightbox').classList.add('active');
-      document.body.style.overflow = 'hidden';
-    }
-    
-    function closeLightbox() {
-      document.getElementById('lightbox').classList.remove('active');
-      document.body.style.overflow = '';
-    }
-    
-    function filterGallery(category) {
-      document.querySelectorAll('.filter-btn').forEach(btn => btn.classList.remove('active'));
-      event.target.classList.add('active');
-      
-      document.querySelectorAll('.gallery-item, .avatar-showcase').forEach(item => {
-        if (category === 'all' || item.dataset.category === category) {
-          item.style.display = '';
-        } else {
-          item.style.display = 'none';
-        }
-      });
-    }
-    
-    // Keyboard escape to close lightbox
-    document.addEventListener('keydown', (e) => {
-      if (e.key === 'Escape') closeLightbox();
-    });
-    
-    // Smooth reveal on scroll
-    const projects = document.querySelectorAll('.project, .gallery-item');
-    const observer = new IntersectionObserver((entries) => { 
-      entries.forEach(entry => { 
-        if (entry.isIntersecting) { 
-          entry.target.style.opacity = '1'; 
-          entry.target.style.transform = 'translateY(0)'; 
-        } 
-      }); 
-    }, { threshold: 0.1 });
-    
-    projects.forEach(item => { 
-      item.style.opacity = '0'; 
-      item.style.transform = 'translateY(20px)'; 
-      item.style.transition = 'opacity 0.6s ease, transform 0.6s ease'; 
-      observer.observe(item); 
-    });
   </script>
 </body>
 </html>

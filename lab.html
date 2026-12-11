@@ -8,6 +8,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
   <script src="/portfolio-data.js"></script>
   <style>
     :root {
@@ -140,6 +141,22 @@
 
     .updated-note { font-family:var(--mono); font-size:0.65rem; color:var(--text3); margin-top:3rem; padding-top:1rem; border-top:1px solid var(--border); }
 
+
+    .tool-strip { display:grid; gap:1rem; }
+    .tool-shot { width:100%; height:auto; border-radius:8px; margin:.5rem 0; }
+    .family { max-width:1100px; margin:0 auto; padding:2rem 2rem 6rem; scroll-margin-top:5rem; }
+    .family h2 { font-size:clamp(1.75rem,4vw,2.5rem); margin-bottom:.5rem; }
+    .family-intro { color:var(--text2); font-size:1rem; margin-bottom:2rem; max-width:640px; }
+    .family-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(280px,1fr)); gap:1.5rem; }
+    .family-card { background:var(--bg2); border-radius:12px; overflow:hidden; display:flex; flex-direction:column; gap:.6rem; padding-bottom:1.5rem; }
+    .family-card img { width:100%; height:auto; aspect-ratio:16/9; object-fit:cover; }
+    .family-card h3 { font-size:1.25rem; padding:0 1.25rem; }
+    .family-card p { color:var(--text2); font-size:1rem; padding:0 1.25rem; }
+    .family-card .family-outcome { color:var(--text); font-weight:500; }
+    .family-map { margin-top:2.5rem; }
+    .family-map img { width:100%; height:auto; border-radius:12px; }
+    .family-map figcaption { color:var(--text2); font-size:1rem; margin-top:.75rem; }
+    #arcade { scroll-margin-top:5rem; }
     @media(max-width:700px) {
       .layout-two { grid-template-columns:1fr; }
       .detail-body { grid-template-columns:1fr; }
@@ -153,12 +170,12 @@
 <nav>
   <a href="/" class="logo"><span class="logo-prompt">>_</span> Max Jaffe.ai</a>
   <ul class="nav-links">
-    <li><a href="/#work-with-me">Work With Me</a></li>
-    <li><a href="/#projects">Projects</a></li>
-    <li><a href="/#about">About</a></li>
-    <li><a href="/#contact">Contact</a></li>
+    <li><a href="/#experience">Experience</a></li>
+    <li><a href="/#built">What I've built</a></li>
     <li><a href="/sdf-studio">SDF Studio</a></li>
-    <li><a href="/lab" style="color:var(--accent)">The Lab</a></li>
+    <li><a href="#arcade">Tiger Arcade</a></li>
+    <li><a href="#family-builds">Family builds</a></li>
+    <li><a href="/#contact">Contact</a></li>
   </ul>
 </nav>
 
@@ -175,6 +192,13 @@
     <span class="tool-desc">Media plan in, DV360 Structured Data Files out. Checks the build, diffs it against what's live, and exports only the changes. Opens on a live demo and runs entirely in your browser.</span>
     <span class="tool-go">Open the demo →</span>
   </a>
+  <a class="tool-card" id="arcade" href="https://tuckahoearcade.com" target="_blank" rel="noopener noreferrer">
+    <span class="tool-kicker">Play it · Games</span>
+    <span class="tool-name">Tuckahoe Tiger Arcade</span>
+    <img class="tool-shot" src="images/tiger-arcade.webp" alt="The Tuckahoe Tiger Arcade lobby with a grid of game cabinets" width="1280" height="430" loading="lazy" decoding="async">
+    <span class="tool-desc">An arcade of 15 original browser games I build for Tuckahoe kids, made to run on school Chromebooks, iPads and phones. Every run logs skill data, such as reaction time, timing and where players miss. A weekly check-up flags the level that loses the most players and turns it into a fix: when 47 of 98 runs on one Gumball Getaway level ended inside 10 seconds, that level got a clear opening runway.</span>
+    <span class="tool-go">Play the arcade →</span>
+  </a>
 </div>
 
 <div class="tabs">
@@ -188,6 +212,35 @@
 <div id="pane-standalone" class="pane"></div>
 <div id="pane-flows" class="pane"></div>
 <div id="pane-database" class="pane"></div>
+
+<section class="family" id="family-builds">
+  <h2>Family builds</h2>
+  <p class="family-intro">The apps that started it all. Each solved a real problem at home, and most now feed Jaffe HQ.</p>
+  <div class="family-grid">
+    <article class="family-card">
+      <img src="images/GiftStash.webp" alt="GiftStash illustration" width="1600" height="893" loading="lazy" decoding="async">
+      <h3>GiftStash</h3>
+      <p>Text a gift idea and it's saved, parsed and organized. Claude pulls out who it's for, what it is and where it's from, with a web app and Chrome extension for browsing.</p>
+      <p class="family-outcome">50+ gift ideas captured that would have been lost.</p>
+    </article>
+    <article class="family-card">
+      <img src="images/Study Buddy.webp" alt="Study Buddy illustration" width="1600" height="893" loading="lazy" decoding="async">
+      <h3>Study Buddy</h3>
+      <p>Flashcards that adapt to how each kid learns: AI-generated cards, difficulty that follows performance, voice answers for younger kids and kid-friendly explanations when they miss.</p>
+      <p class="family-outcome">Used weekly for spelling, math facts and science vocabulary.</p>
+    </article>
+    <article class="family-card">
+      <img src="images/School District Dash.webp" alt="School dashboard illustration" width="1600" height="893" loading="lazy" decoding="async">
+      <h3>School District Dashboard</h3>
+      <p>School newsletters, parent apps and calendars from several schools, parsed and merged into one view per kid, shown on a kitchen display.</p>
+      <p class="family-outcome">Its calendar sync now feeds Jaffe HQ.</p>
+    </article>
+  </div>
+  <figure class="family-map">
+    <img src="images/Maxs Project Universe visual v2.webp" alt="Illustrated map of how the projects connect" width="1600" height="873" loading="lazy" decoding="async">
+    <figcaption>How the systems connect: shared data layers and APIs, so each new tool makes the others more useful.</figcaption>
+  </figure>
+</section>
 
 <script>
 function showTab(name, el) {
