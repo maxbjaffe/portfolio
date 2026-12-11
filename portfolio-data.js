@@ -6,7 +6,7 @@ const PORTFOLIO = {
 
   platform: {
     label: "Platform ecosystem",
-    supabase: "fpxardwqswlofxrupyhz",
+    supabase: "shared project",
     description: "Five interconnected apps sharing a single Supabase project, a unified agent registry, and cross-app persona system. Radar is the producer; everything else consumes from it.",
     apps: [
       {
@@ -82,7 +82,7 @@ const PORTFOLIO = {
         role: "Consumer",
         roleColor: "success",
         icon: "brain",
-        description: "Mental load management for Alex. ADHD-aware design, regulation toolkit, persona memory across sessions, dopamine break menus.",
+        description: "Mental load management. Three coaching personas, memory across sessions, and quick reset breaks built into the day.",
         agents: [
           { name: "Bean", isOrch: true, subtitle: "Supporter" },
           { name: "Spark", isOrch: true, subtitle: "Challenger" },
@@ -121,7 +121,7 @@ const PORTFOLIO = {
         roleColor: "amber",
         icon: "chart",
         description: "Premium SEO audit + lead pipeline platform for SMB clients. Full prospect-to-outreach pipeline with 7 autonomous agents.",
-        supabase: "skrpyjghjxfktmqylkzr",
+        supabase: "separate project",
         agents: [
           { name: "Orchestrator", isOrch: true },
           { name: "ProspectFinder", isOrch: false },
@@ -212,7 +212,6 @@ const PORTFOLIO = {
   ],
 
   sharedDb: {
-    id: "fpxardwqswlofxrupyhz",
     tables: [
       { name: "radar_family_feed", owner: "Radar → Family HQ, Focus Hub, Unloader" },
       { name: "unified_tasks", owner: "Radar → Unloader, Focus Hub" },
