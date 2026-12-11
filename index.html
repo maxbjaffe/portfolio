@@ -93,7 +93,7 @@
     .built { background: var(--surface); }
     .cards { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.75rem; margin-top: 2.5rem; }
     .card { background: var(--bg); border-radius: 12px; overflow: hidden; display: flex; flex-direction: column; }
-    .card img { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; object-position: top; }
+    .card img { width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; object-position: top left; }
     .card-body { padding: 1.6rem 1.75rem 1.9rem; display: flex; flex-direction: column; gap: 0.75rem; flex: 1; }
     .card-kind { color: var(--text-3); font-size: 0.95rem; }
     .card p { color: var(--text-2); font-size: 1rem; }
@@ -205,7 +205,7 @@
       </article>
 
       <article class="card">
-        <img src="images/tiger-arcade.webp" alt="The Tuckahoe Tiger Arcade lobby with a grid of 15 game cabinets" width="1280" height="430" loading="lazy" decoding="async">
+        <img src="images/tiger-arcade.webp" alt="The Tuckahoe Tiger Arcade lobby with a grid of 15 game cabinets" width="1280" height="720" loading="lazy" decoding="async">
         <div class="card-body">
           <div class="card-kind">Games and learning</div>
           <h3>Tuckahoe Tiger Arcade</h3>
