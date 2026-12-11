@@ -356,9 +356,9 @@ function renderDatabase() {
     </div>`).join('');
 
   document.getElementById('pane-database').innerHTML = `
-    <div class="section-label" style="margin-bottom:0.75rem">Platform Supabase · <span class="mono-chip">${db.id}</span></div>
+    <div class="section-label" style="margin-bottom:0.75rem">Platform Supabase · one shared project</div>
     <div class="db-table">${rows}</div>
-    <div style="margin-top:1.5rem" class="section-label">Jaffelytics · <span class="mono-chip">skrpyjghjxfktmqylkzr</span> (isolated — no family sharing)</div>
+    <div style="margin-top:1.5rem" class="section-label">Jaffelytics · separate project (isolated, no family data shared)</div>
     <div class="updated-note" style="margin-top:2rem">Data source: <span style="color:var(--text2)">portfolio-data.js</span></div>`;
 }
 
