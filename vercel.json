@@ -3,10 +3,6 @@
   "outputDirectory": ".",
   "routes": [
     {
-      "src": "/sdf-studio/?",
-      "dest": "/sdf-studio/index.html"
-    },
-    {
       "src": "/lab",
       "dest": "/lab.html"
     },
